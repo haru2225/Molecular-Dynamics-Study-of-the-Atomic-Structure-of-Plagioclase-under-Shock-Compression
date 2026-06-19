@@ -1,0 +1,36 @@
+\ProvidesPackage{kono_manuscript}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  \setmainfont{Times New Roman}
+  \setCJKmainfont{Hiragino Mincho ProN}
+  \setsansfont{Helvetica}
+  \setCJKsansfont{Hiragino Sans}
+\else
+  \usepackage{luatexja}
+\fi
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+
+\geometry{margin=25mm}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\doublespacing
+\linenumbersep=8pt
+\renewcommand\linenumberfont{\normalfont\scriptsize\sffamily}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}

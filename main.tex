@@ -1,0 +1,416 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{style/kono_manuscript}
+
+\title{Molecular Dynamics Study of the Atomic Structure of Plagioclase\\under Shock Compression}
+\author{
+Haruto Kono\textsuperscript{1,3},
+Naoko Takahashi\textsuperscript{1},
+Sota Takagi\textsuperscript{2},\\
+Masahiko Okumura\textsuperscript{3},
+and Tatsuki Tsujimori\textsuperscript{1}\\[0.5em]
+\textsuperscript{1}Department of Earth Science, Tohoku University\\
+\textsuperscript{2}Department of Earth and Environmental Sciences, Korea University\\
+\textsuperscript{3}Japan Atomic Energy Agency
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\linenumbers
+
+\begin{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+圧力誘起非晶質化は、これまで多くの物質で観察されており、材料科学、鉱物物理学、惑星科学など、さまざまな分野で注目されている\cite{Idrissi2022,Samae2021,Li2022}。惑星科学においては、隕石や小惑星の衝突に伴う衝撃波が鉱物の結晶構造を大きく変化させるため、圧力誘起非晶質化は衝撃変成作用を記録する重要な構造変化の一つである。こうした衝撃変成作用は、爆薬で加速したフライヤープレートや軽ガス銃を用いた衝撃実験\cite{Ahrens1969,Kleeman1971,Robertson1975,Syono1977}、近年ではX線自由電子レーザー（XFEL）を用いた時間分解その場X線回折実験\cite{Gleason2022,TakagiInReview}によって調べられてきた。また、隕石中の鉱物や、地球および月の衝突クレーターを構成する岩石についても多くの研究が行われている\cite{Stoffler1967,Stoffler2018}。これらの知見は、固体天体への衝突時に生じた極端な圧力・温度条件を推定するための基礎となる。
+
+長石は、地球地殻、月岩石、火星隕石、普通コンドライトなどに広く含まれる主要な造岩鉱物であり、衝撃履歴やピーク圧力を推定するための重要な指標鉱物として用いられている。例えば、ピーク圧力が約18--34 GPaの範囲では、衝撃を受けた斜長石に平面変形組織（PDF）が生じることが知られている。また、斜長石における代表的な衝撃変成作用の一つとして、衝撃圧縮によって斜長石が非晶質化し、ダイアプレクティックガラスまたはマスケリナイトと呼ばれる長石組成のガラス相へ転移する現象がある。このガラス相は、実験的な衝撃回収試料や天然の隕石・衝突クレーター試料において広く報告されており、一般には溶融を伴わない固相変態によって形成されると考えられてきた\cite{Binns1976,Chen2000,Jaret2015,Gleason2022}。
+
+これまで、斜長石の固相非晶質化に関する研究は、静的圧縮実験および衝撃実験の両面から行われてきた\cite{Tomioka2010,Kubo2010,Sims2019,Sims2020}。Fritz et al. (2019) \cite{Fritz2019}は、マスケリナイト化が始まる最低衝撃圧力がAn成分（アノーサイト成分）の増加に伴って低下することを示し、マスケリナイト化の圧力条件が隕石中の斜長石組成によって異なる可能性なども指摘されている。
+
+近年、斜長石に対するXFEL衝撃実験により、時間分解その場X線回折（XRD）を用いて、サブナノ秒からナノ秒の時間スケールで衝撃圧縮中の相転移経路が直接調べられている。Gleason et al. (2022) \cite{Gleason2022}は、斜長石の直接的な非晶質化が従来想定されていたよりも低い圧力から始まり、32(10) GPa、20 nsにおいて高密度非晶質相への完全な非晶質化が起こることを報告した。さらに、圧力解放後には物質の一部が元の構造へ再結晶化し、メモリー効果を示すことも観察されている。このような衝撃圧縮による非晶質化と圧力解放後の構造回復は、斜長石の端成分であるalbiteでも観察されている\cite{TakagiInReview}。
+
+一方で、ダイアプレティックガラスが溶融ガラスと同一の構造をもつかどうかについては議論がある。Jaret et al. (2015) \cite{Jaret2015}は、衝撃回収実験よりダイアプレティックガラスが溶融ガラスより中距離秩序を保持していることを指摘した。
+また、ダイアプレクティック長石ガラスは、元の結晶構造の「構造記憶（structural memory）」を保持していることも、常圧下で加熱すると、ダイアプレクティックガラスは再び単結晶へと再結晶することから示唆されている\cite{Pickersgill2021}。
+
+しかし、衝撃圧縮下における斜長石の非晶質化および圧力解放後の再結晶化の原子レベル機構は、いまだ十分に解明されていない。特に、衝撃圧縮によって形成されるマスケリナイトが、どのような構造変化を経て生成されるのか、また圧力解放後に観察される構造回復やメモリー効果については不明な点が多い。さらに、衝撃誘起ガラスと溶融・急冷によって形成されたガラスとの構造的な違いについても十分な理解は得られていない。先行研究では両者の短距離秩序は類似している一方で、中距離秩序や残留異方性に違いが存在することが示唆されているが、その起源となる原子レベルの構造的特徴は明らかになっていない。そこで本研究では、分子動力学シミュレーションを用いて、曹長石（Albite）、灰長石（Anorthite）、および曹灰長石（An50）を対象に、ダイアプレクティックガラスの構造的特徴と非晶質化・再結晶化過程を原子スケールで解析する。また、ダイアプレクティックガラスと溶融ガラスの原子構造を比較することで、長石の衝撃変成作用および構造相転移機構の解明を目指す。
+
+
+
+\section{Results}
+
+\subsection{実験との比較}
+
+材料挙動を記述するために多くの原子間ポテンシャルが提案されているが、そのすべてが衝撃圧縮シミュレーションに適しているわけではない。そのため、衝撃応答を正確に再現できるかを検証することが重要である\cite{Wen2022}。そこで本研究では、衝撃実験で得られたX線回折（XRD）パターンとの比較に加え、衝撃圧縮時の圧力--密度関係・Hugoniot曲線を評価し、使用したポテンシャルの妥当性を検証した。
+
+
+Figure~\ref{fig:xrd_experiment_md}では、Takagi et al. (in review) \cite{TakagiInReview}で確認されているアルバイト（曹長石）の圧力依存その場X線回折（in situ XRD）パターンとMD計算により得られたXRDパターンの圧力依存の図を示している。実験では、圧力の増加に伴い結晶由来の鋭い回折ピークが徐々に減衰・広幅化し、34 GPa以上では明瞭な結晶ピークが失われる傾向が確認されている。同様に、MD計算においても圧力上昇に伴って回折ピークが不明瞭になり、35 GPaではブロードなパターンが卓越する。これらの結果は、MD計算が実験で観察されたアルバイトの衝撃圧縮に伴うアモルファス化傾向を再現していることを示しており、本研究で用いた原子間ポテンシャルが衝撃応答の記述に一定の妥当性を持つことを示唆している。
+
+
+Figure~\ref{fig:hugoniot_experiment_md}に、本研究で得られた曹長石、灰長石および曹灰長石のHugoniot曲線と既存の衝撃圧縮実験との比較を示す。Hugoniot関係はRankine--Hugoniot保存則に基づいて算出し、圧力--密度（$P$--$\rho$）および圧力--圧縮率（$P$--$V_0/V$）の関係として整理した。曹長石および灰長石については、Marsh\cite{Marsh1980}およびMcQueen et al. (1967) \cite{McQueen1967}の実験結果と比較したところ、40 GPa以下の圧力領域で良好な一致を示した。また、40 GPa以上の高圧領域では計算値と実験値の間に若干の差異が見られるものの、その差は実験データのばらつきの範囲内にある。さらに、曹灰長石についてもAhrens et al. (1969) \cite{Ahrens1969}の衝撃圧縮実験結果を良好に再現した。これらの結果は、本研究で用いた原子間ポテンシャルおよびHugoniostat法が長石の衝撃圧縮挙動を適切に再現していることを示しており、以降の構造解析に十分な信頼性を与えるものである。
+
+\subsection{衝撃誘起ガラスの構造解析}
+
+\subsubsection{衝撃誘起ガラスと溶融ガラスの違い}
+
+まず、Hugoniostat shock simulationsで得られた衝撃圧縮中の5 ns時点での構造とmelt-quenched methodによって作成し、35 GPa, 1200 Kまで保持したガラスの構造について、構造的な違いを比較した。Figure 3に、35 GPa、1200 Kにおいて得られたダイアプレティックガラスおよび溶融ガラスの全構造因子 $S(Q)$ を示す。曹長石および灰長石のいずれにおいても、両ガラスの全構造因子はほぼ一致しており、主要なピーク位置および強度に顕著な差は認められない。この結果は、全体的な原子配列がガラス形成経路によらず類似していることを示している。
+
+
+
+
+一方、部分構造因子を比較すると、全構造因子では観察できない違いが確認された。曹長石ではNa--Na部分構造因子において、ダイアプレティックガラスが低$Q$領域でより強いピークを示した。Al--Al及びSi--Siでも低Q領域にピークが見られた。O--O部分構造因子には顕著な差は認められなかった。灰長石においても同様に、Ca--Ca部分構造因子の低$q$領域で違いが見られた。また、Al--Al、Si--Siでも低$Q$領域で違いが見られた。一方、O--Oの部分構造因子はほぼ一致した。
+曹灰長石では、Ca--Ca,Na--Na,Si--Siで低Q領域で違いが見られたが、Al--Al,Si--Siでは違いは見られなかった。
+
+
+
+
+
+
+
+
+Table~\ref{tab:coordination_number}に、Si、Al、Na、およびCaの配位数分布を示す。結晶参照構造、融液急冷ガラス、および35 GPaの衝撃圧縮構造を比較した。曹長石および灰長石では、ダイアプレティックガラスと溶融ガラスのSi配位数分布はほぼ一致しており、Siは主として4配位を示した。一方、曹灰長石ではダイアプレティックガラスにおける4配位Siの割合が溶融ガラスよりも低く、配位環境に差異が認められた。Al配位数分布については、すべての組成においてダイアプレティックガラスで5配位Alの割合が高く、溶融ガラスとの間に小さな差異が認められた。
+
+
+
+
+部分構造因子で観察された差異は、局所的な配位環境の変化ではなく、より中ー長距離の原子配列に由来すると解釈される。ダイアプレティックガラスにおいて観察された低$Q$ピークの起源を明らかにするため、結晶相との比較を行った。Figure 6に示すように、曹長石ではNa--Na、灰長石ではCa--Caの部分構造因子において、ダイアプレティックガラスの低$Q$ピーク位置は結晶相のピーク位置とよく対応している。一方、溶融ガラスではこれらのピークは著しく弱まり、結晶構造との対応は不明瞭となる。
+
+
+
+
+
+\subsubsection{圧力依存による構造の変化}
+
+ダイアプレティックガラス中に残存する中距離秩序の圧力依存性を調べるため、10--60 GPa の圧力範囲における部分構造因子を比較した。ここでは、Hugoniostat 法による圧縮開始から 1 ns 後の構造を用いた。
+
+Figures~\ref{fig:pressure_dependence_partial_structure_factors_albite}--\ref{fig:pressure_dependence_partial_structure_factors_labradorite} に、曹長石、灰長石および曹灰長石のダイアプレティックガラスにおける部分構造因子の圧力依存性を示す。対象としたすべての鉱物の部分構造因子において、結晶構造で認められた低 $Q$ 側の強いピークに対応するピークがダイアプレティックガラス中にも残存していた。これらの低 $Q$ ピークは、圧力の増加に伴ってピーク強度が徐々に減少する挙動を示すものがいくつかの部分構造因子計算結果から確認された。
+
+特に、曹長石の Na--Na 部分構造因子、灰長石の Ca--Ca 部分構造因子、および曹灰長石の Na--Na、Ca--Ca、Si--Si 部分構造因子では、すべての圧力条件において低 $Q$ 領域（$Q \simeq 1.0$--$1.5~\text{\AA}^{-1}$）に共通したピークが観察された。このピークの強度は圧力の増加に伴って減少するものの、60 GPa においても明瞭に残存している。
+曹長石および灰長石の Al--Al 部分構造因子においても低 $Q$ 領域にピークが認められるが、その圧力依存性は Na--Na および Ca--Ca 部分構造因子と比較して小さい。特にピーク位置はほぼ一定であり、圧力増加に伴う変化は主としてピーク強度の減少として現れる。
+また、灰長石の Ca--Ca 部分構造因子では、低 $Q$ ピークが圧力の増加に伴いわずかに高 $Q$ 側へ移動する傾向が認められる。一方、曹長石の Na--Na 部分構造因子ではピーク位置の変化は小さく、圧力依存性は主としてピーク強度の低下として現れた。
+
+
+
+
+
+
+
+\subsection{衝撃過程での相転移}
+
+相転移のダイナミクスをモデル化するためにNEMD shock simulationsを行った結果を示す。
+相転移のダイナミクスは、Figure~\ref{fig:nemd_shock_structural_changes_albite}、Figure~\ref{fig:nemd_shock_structural_changes_anorthite}、およびFigure~\ref{fig:nemd_shock_structural_changes_labradorite}に示した原子配置および動径分布関数（RDF）からより明確に確認できる。
+
+\subsubsection{NEMD simulation for Albite}
+
+17 GPaでは、アモルファス相の割合が約50\%まで増加した後、アルバイト相とアモルファス相がほぼ同程度の割合で共存した。RDFでは第1・第2ピークが維持される一方、高次ピークの強度は低下しており、短距離秩序は保たれつつ中距離秩序が弱まることが示された。
+25 GPaでは、17 GPaと比較してアモルファス化が進行したが、圧力解放後にはアルバイト相の割合が増加し、部分的な再結晶化が認められた。RDFにおいても第2ピーク以降の強度低下がより明瞭となり、中距離秩序の低下が進行していることが確認された。
+35 GPaでは、圧縮時に試料の大部分がアモルファス化し、圧力解放に伴ってアルバイト相が一部回復した。また、DG-CNNではSeifertiteとして分類される局所的な結晶ドメインも検出された。RDFでは高次ピークの強度が大きく低下し、特に3~\AA{}以上の原子相関が弱まっていることが示された。
+50 GPaでは、アモルファス相の割合が最大となり、圧力解放後のアルバイト相の回復は35 GPaの場合よりも限定的であった。Hugoniostat EMDの結果でも、Amorphous相が73.6\%、Seifertiteが11.5\%、Plagioclaseが6.0\%を占め、高圧相として分類される局所領域の存在が示された。RDFでは高次ピークの強度低下と3~\AA{}以上の原子相関の減衰が最も顕著であり、圧力上昇に伴って中距離秩序が段階的に失われることが確認された。
+
+
+\subsubsection{NEMD simulation for Anorthite}
+
+17 GPaでは、圧縮に伴いアモルファス相が約70\%まで増加したが、圧力解放後には灰長石相が約80\%まで回復し、4条件の中で最も顕著な再結晶化が確認された。RDFでは圧縮時に第2ピーク以降の強度が低下したものの、圧力解放後には初期構造に近いピーク形状が回復した。
+25 GPaでは、17 GPaよりもアモルファス化が進行し、圧縮時には灰長石相が約10\%まで減少した。その後、圧力解放に伴って灰長石相は約50\%まで回復したが、17 GPaほどの回復は見られなかった。RDFでは高次ピークの強度低下がより顕著となり、完全には初期状態へ戻らなかった。
+35 GPaでは、圧縮時に試料の大部分がアモルファス化し、圧力解放後も灰長石相の回復は約20\%程度に留まった。また、DG-CNNではSeifertiteとして分類される局所的な結晶ドメインが確認された。RDFでは第2ピーク以降のピーク強度が低下し、3~\AA{}以上の原子相関の低下が認められた。
+50 GPaでは、アモルファス相の割合が最も高く、圧力解放後も灰長石相はほとんど回復しなかった。一方、Seifertiteなどの高圧相として分類される原子の割合が増加した。RDFでは高次ピークの強度低下およびブロード化が最も顕著であり、中距離秩序の低下が最も大きかったことが示された。
+
+
+\subsubsection{NEMD simulation for Labradorite}
+
+
+17 GPaでは、圧縮に伴ってアモルファス相の割合が約80\%まで増加したが、圧力解放後には斜長石相が約30\%まで回復した。また、Seifertiteおよびその他の高圧相に分類される原子が少量確認された。RDFでは、圧縮時に第2ピーク以降の強度が低下し、圧力解放後も高次ピークは完全には回復しなかった。
+25 GPaでは、17 GPaの場合と比較して、圧力解放後の斜長石相の回復は小さく、最終的な割合は約20\%程度となった。一方、高圧相に分類される原子はわずかに増加した。RDFでは、第2ピーク以降のピーク強度がさらに低下し、中距離秩序の低下が認められた。
+35 GPaでは、圧縮時にアモルファス相の割合が約30\%まで増加した後、圧力解放過程で約70\%まで増加し、斜長石相は約30\%まで減少した。また、Seifertiteに分類される局所領域が確認された。RDFでは、第2ピーク以降のピークがブロード化し、3~\AA{}以上の原子相関が弱まった。
+50 GPaでは、アモルファス相の割合が最も高く、圧力解放後も斜長石相の回復はほとんど認められなかった。一方、Seifertiteなどの高圧相に分類される原子の割合が増加した。RDFでは、高次ピークの強度低下およびブロード化が最も顕著であり、中距離秩序の低下が最も大きかった。
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Discussion}
+
+本研究の結果は、斜長石の衝撃誘起非晶質化が単純な融解・急冷過程とは異なり、元の結晶構造に由来する中距離秩序を部分的に保持しながら進行することを示している。Hugoniostat計算で得られたXRDパターンおよびHugoniot関係は既往実験とおおむね整合し、少なくとも本研究で議論する10--60 GPaの圧力範囲において、用いたポテンシャルと計算手法が長石の衝撃圧縮応答を再現するための有効な近似であることを示す。したがって、以下で議論する部分構造因子、配位数分布、およびNEMD計算に基づく相転移過程は、実験で観測されるマスケリナイト化および圧力解放後の構造回復を原子スケールで解釈するための情報を与える。
+
+全構造因子 $S(Q)$ では、ダイアプレクティックガラスと融液急冷ガラスの差は小さかった。これは、短距離秩序および元素全体で平均された原子相関だけを見ると、両者が類似したガラス構造として観測されることを意味する。一方で、Na--Na、Ca--Ca、Al--Al、Si--Siなどの部分構造因子には、低 $Q$ 領域に明瞭な差が現れた。特に、曹長石のNa--Na、灰長石のCa--Ca、および曹灰長石のNa--Na、Ca--Ca、Si--Si部分構造因子では、ダイアプレクティックガラスに結晶相のピーク位置と対応する低 $Q$ ピークが残存した。この特徴は、マスケリナイトと溶融ガラスの差が全散乱の平均構造だけでは見えにくく、中距離秩序や残留異方性に現れるという先行研究の解釈\cite{Jaret2015}と整合的である。
+
+配位数分布と結合角分布の結果は、ダイアプレクティックガラスと融液急冷ガラスの間で、SiO$_4$およびAlO$_4$を中心とする短距離秩序に顕著な差がないことを示している。Siはすべての組成で主として4配位を保ち、Alでは5配位成分の増加も認められたが、その差は部分構造因子の低$Q$ピークほど大きくない。したがって、両者の構造差は第一配位圏の違いよりも、NaやCaなどのネットワーク修飾カチオンの配置や、四面体ネットワークの中距離スケールでの接続様式の違いに主として由来すると考えられる。
+
+圧力依存性の解析では、低 $Q$ ピークの強度は圧力増加とともに低下する傾向を示したが、60 GPaでも完全には消失しなかった。この結果は、ダイアプレクティックガラスと融液急冷ガラスの比較で認められた中距離秩序が、圧力の増加に伴って徐々に弱まることを示している。一方で、60 GPaまでの計算範囲では低 $Q$ ピークが残存しており、衝撃圧縮後の構造には結晶構造に由来する中距離秩序がなお部分的に保持されている可能性がある。このような残存中距離秩序は、ダイアプレクティックガラスに見られる構造記憶を考える上での一つの手掛かりになり得る。
+
+NEMD計算は、圧縮と圧力解放を含む非平衡過程における構造回復の圧力依存性を示した。低圧条件では、圧縮中にアモルファス相が増加しても、圧力解放後に斜長石相が部分的に回復した。特に灰長石の17 GPa条件では回復が顕著であり、RDFも初期構造に近いピーク形状へ戻った。一方、35--50 GPaではアモルファス相の割合が高く、圧力解放後の再結晶化は限定的であった。この傾向は、衝撃圧力の増加に伴って中距離秩序が失われ、結晶相へ戻るための構造的な手掛かりが減少することを示す。Gleason et al. (2022) \cite{Gleason2022}が報告した圧力解放後の構造回復は、衝撃中に完全な融液様構造へ移行していない場合に、残存する中距離秩序を核として起こる現象として理解できる。
+
+また、35 GPa以上の条件では、DG-CNNによりSeifertiteに分類される局所構造が検出された。
+
+以上を踏まえると、斜長石のマスケリナイト化は、短距離秩序では融液急冷ガラスと類似した構造を示す一方で、結晶構造に由来する中距離スケールの原子配列を部分的に保持する固相非晶質化過程として特徴づけられる。この残存秩序は元素種によって異なり、特にNa、Ca、Al、Siなどのカチオン間相関において顕著に認められる。融液急冷ガラスとの最も重要な違いは、全構造因子ではなく、これらの結晶由来のカチオン配列を反映する部分構造因子の低 $Q$ 領域に現れる。このため、天然試料や回収衝撃実験試料においてダイアプレクティックガラスと溶融ガラスを識別するには、全散乱パターンだけでなく、PDF解析、元素選択的な構造解析、またはMDと組み合わせた部分構造因子の解釈が重要になる。
+
+\section{Conclusion}
+
+本研究では、分子動力学シミュレーションを用いて、曹長石、灰長石、および曹灰長石の衝撃誘起非晶質化と圧力解放後の構造変化を解析した。Hugoniostat計算により得られたXRDパターンとHugoniot関係は既往の衝撃実験と整合し、本研究の計算条件が長石の衝撃応答を議論する上で妥当であることを確認した。
+
+ダイアプレクティックガラスと融液急冷ガラスの全構造因子は類似していたが、部分構造因子では明瞭な違いが認められた。特にNa--Na、Ca--Ca、Al--Al、Si--Si部分構造因子の低 $Q$ 領域には、結晶構造に由来するピークがダイアプレクティックガラス中に残存した。この特徴は、衝撃誘起ガラスが融液急冷ガラスとは異なり、元の結晶構造の中距離秩序を部分的に保持していることを示す。
+
+NEMD計算では、低圧条件で圧力解放後の部分的な再結晶化が認められた一方、高圧条件ではアモルファス相が卓越し、構造回復は限定的であった。したがって、斜長石のマスケリナイト化と構造記憶は、衝撃中に残存する中距離秩序の程度によって支配されると考えられる。本研究の結果は、天然および実験回収試料中のダイアプレクティックガラスを、融解履歴をもつガラスから原子構造に基づいて識別するための基礎を与える。
+
+\clearpage
+
+\section{Methods}
+
+分子動力学シミュレーションはLAMMPS\cite{Thompson2022}を用いて行い、原子間ポテンシャルにはBMPポテンシャルを採用した\cite{Bertani2021}。データの可視化処理にはOVITO\cite{Stukowski2010}を用いた。このポテンシャルはガラス構造や物性を実験と比較してよく再現することができることが知られている\cite{Pallini2023}。
+
+\subsection{Hugoniostat EMD (equilibrium molecular dynamics) shock simulations}
+
+圧縮シミュレーションにはHugoniostat法を用いた。Hugoniostat法は、衝撃波面を挟んだ質量・運動量・エネルギーの保存則（Rankine--Hugoniot関係）を満たすように系を制御し、衝撃圧縮後の平衡状態を再現する手法である。
+
+シミュレーションにはLAMMPSに実装されたHugoniostat法（fix nphug）を用いた。Hugoniostatの制御パラメータとして、温度および圧力のダンピング定数はともに20 psに設定した。衝撃計算に先立ち、NPTアンサンブルを用いて300 K、0 GPaの条件下で10 psの平衡化計算を行った。このとき、温度および圧力のダンピング定数はそれぞれ0.1 psおよび1 psとした。平衡化後、Hugoniostat法を用いて5 nsの衝撃圧縮シミュレーションを実施した。計算セルには34,320原子を含むスーパーセルを用いた。本研究では、[001]方向から10、20、30、35、40、50、および60 GPaの衝撃圧力条件に対してシミュレーションを行った。
+
+\subsection{NEMD (non-equilibrium molecular dynamics) shock simulations}
+
+この手法では、ピストン領域に属する原子に衝突速度に対応する速度を与えることで、試料に加わる外部衝撃荷重を模擬する。その結果、試料内部には衝撃波面が形成される。本研究では、17、25、35、50 GPaの衝撃圧力条件に対してシミュレーションを行った。衝撃方向に沿った熱力学量の変化を解析するため、シミュレーション領域を $z$ 方向に幅1 nmのビンへ分割した。圧力は以下に示すvirial定義\cite{Li2019}を用いて計算した。第1項は熱運動による運動エネルギーの寄与を表しており、この計算ではSubramaniyan and Sun\cite{Subramaniyan2008}に従って、各ビンの重心並進速度を適切に差し引いている。第2項は原子間相互作用によって生じる応力を表す。
+
+\begin{equation}
+\sigma_{\alpha\beta}(i)
+= -\frac{1}{V_i}
+\left[
+m_i v_i^{\alpha} v_i^{\beta}
++ \frac{1}{2}\sum_j F_{ij}^{\alpha} r_{ij}^{\beta}
+\right].
+\end{equation}
+
+\subsection{溶融ガラスの作成}
+
+Hugoniostat法で作成された衝撃圧縮下における圧力誘起ガラスの構造と溶融ガラスの構造を比較するために、以下の方法でmelt-quenched glassを作成した。まずエネルギー最小化を行った後、初期速度を300 Kのマクスウェル・ボルツマン分布に従って与えた。その後、系をNPTアンサンブルにおいて300 K、0 GPaで10,000ステップ平衡化した。続いて、NPTアンサンブルのまま300 Kから5000 Kまで20,000ステップかけて加熱し、結晶構造を溶融させた。次に、得られた融体を5000 Kで50,000ステップ保持し、十分に平衡化した。その後、系を5000 Kから300 Kまで200,000ステップかけて冷却し、ガラス構造を生成した。最後に、生成したガラスを300 K、0 GPaで平衡化した。さらに、Takagi et al. (in review) \cite{TakagiInReview}やGleason et al. (2022) \cite{Gleason2022}で推定されている温度圧力条件である1200 K、35 GPa条件で10,000ステップ保持した。計算には34320原子を含むスーパーセルを用いて行った。
+
+
+
+\subsection{Dynamic graph convolutional neural network structure identification}
+
+本研究では、DG-CNNを用いて局所原子環境の相分類を行った。学習データには、SiO$_2$相、長石・輝石関連相、およびアモルファス相を含む15クラスを用いた。対象とした相は、melt/amorphous、plagioclase、jadeite、lingunite、hollandite型長石、tissintite、quartz、cristobalite、tridymite、moganite、coesite、stishovite、CaCl$_2$型SiO$_2$、seifertiteである。
+
+各相について、MD構造、エネルギー最小化構造、弾性変形構造、または理想結晶構造に摂動を加えた構造を用意し、熱揺らぎ、圧力変化、構造歪みに由来する局所環境を学習データに含めた。アモルファス相については、溶融・急冷構造およびMD構造を用いた。また、plagioclaseについては、Ab、An20、An50、An80、Anの構造を用いた。
+
+各相から$10^6$個の局所環境を抽出した。各局所環境は、中心原子の周囲に存在する64個の近傍原子からなる点群として表現した。中心原子を原点に移動した後、最近接距離が1 \AA となるように座標を規格化した。中心原子は入力から除外し、最終的な入力データは$64 \times 3$次元の単精度浮動小数点データとした。多元素系では、元素種の偏りを避けるため、中心原子を各元素から一様に選択した。
+
+DG-CNNは15クラス分類器として学習し、Softmaxにより各相に対する分類スコアを出力した。推論時には、Softmax出力の最大値を分類信頼度として用い、最大分類スコアが設定したしきい値を下回る局所環境は、学習済み15クラスのいずれにも明確に帰属しないものとして\textit{other}に分類した。しきい値は、検証データにおける分類スコアの分布に基づいて決定した。
+
+学習条件は、訓練データと検証データの比を80:20、エポック数を100、バッチサイズを1024、optimizerをAdam、学習率減衰をCosine Annealingとした。また、$k = 8$、embedding dimension $= 16$、Dropout率を20\%とした。
+
+学習モデルの分類性能は、検証データに対する混同行列を用いて評価した（Supplementary Fig.~S1）。
+
+
+\subsection{XRD計算}
+
+XRD強度の計算にはDebyer\cite{Debyer}を用いた。Debyerは、原子配置を入力としてDebye散乱式を直接評価し、粉末X線回折パターンを計算するプログラムである。本研究では、周期境界条件を有効にした原子配置に対してDebyerを適用し、各原子対からの散乱寄与を足し合わせることでXRD強度 $I(q)$ を求めた。計算に用いたDebye散乱式は、Debye\cite{Debye1915}およびFarrow and Billinge\cite{Farrow2009}に基づき、以下で表される。
+X 線波長$\lambda$はTakagi et al. (in review) \cite{TakagiInReview}と同様の$\lambda=1.23$を用いた。
+
+\begin{equation}
+I(q) =
+\sum_i \sum_j
+f_i(q) f_j(q)
+\frac{\sin(q r_{ij})}{q r_{ij}},
+\end{equation}
+
+ここで、$q$ は散乱ベクトル、$f_i(q)$ および $f_j(q)$ は原子 $i$ および $j$ の原子散乱因子、$r_{ij}$ は原子 $i$ と原子 $j$ の間の距離である。散乱ベクトル $q$ は、回折角 $\Theta$ およびX線波長 $\lambda$ を用いて以下のように表される。
+
+\begin{equation}
+q = \frac{4\pi \sin\Theta}{\lambda}.
+\end{equation}
+
+\subsection{構造因子計算・配位数計算・結合角分布計算}
+
+構造因子、配位数、および結合角分布の計算にはSOVAを用いた。MDシミュレーションにより得られた各時刻の原子配置は、周期境界条件およびシミュレーションセルの情報を保持したままASEを用いてCIF形式に変換し、これをSOVAの入力構造として用いた。SOVAでは、CIFファイル中の原子座標、元素種、および格子定数に基づき、各原子対の部分動径分布関数、部分構造因子、全構造因子、配位数、および結合角分布を計算した。
+
+構造因子は、SOVAにより原子対ごとの部分動径分布関数 $g_{ij}(r)$ から計算した。原子種 $i$ および $j$ の部分構造因子 $S_{ij}(Q)$ は、次式で定義される。
+
+\begin{equation}
+S_{ij}(Q)
+=
+1
++
+4\pi \rho
+\int_{0}^{\infty}
+r^{2}
+\left[
+g_{ij}(r)-1
+\right]
+\frac{\sin(Qr)}{Qr}
+\,dr ,
+\end{equation}
+
+ここで、$Q$ は散乱ベクトルの大きさ、$\rho$ は全原子数密度、$g_{ij}(r)$ は原子種 $i$ と $j$ の部分動径分布関数である。得られた部分構造因子を、原子分率および散乱因子で重み付けすることで、Faber--Ziman全構造因子 $S(Q)$ を算出した。
+
+\begin{equation}
+S(Q)
+=
+1
++
+\frac{
+\sum_i \sum_j c_i c_j w_i(Q) w_j(Q)
+\left[
+S_{ij}(Q)-1
+\right]
+}{
+\left[
+\sum_i c_i w_i(Q)
+\right]^2
+},
+\end{equation}
+
+ここで、$c_i$ は原子種 $i$ の原子分率、$w_i(Q)$ は散乱重みである。X線構造因子の場合は $w_i(Q)=f_i(Q)$、中性子構造因子の場合は $w_i(Q)=b_i$ とした。
+
+配位数は、対象とする中心原子と近接原子の組み合わせごとに定義した。まず、各原子対について動径分布関数 $g(r)$ を計算し、第一近接ピークの後に現れる第一極小位置を第一配位圏の境界とみなした。この第一極小位置をカットオフ距離 $r_{\mathrm{cut}}$ として設定し、中心原子から距離 $r_{\mathrm{cut}}$ 以内に存在する対象元素の原子数を数えることで、各中心原子の配位数を求めた。得られた配位数は、同種の中心原子について平均し、平均配位数として評価した。また、必要に応じて各配位数をもつ中心原子の割合を算出し、配位数分布として比較した。
+
+結合角分布は、中心原子とその第一配位圏内に存在する二つの近接原子からなる三原子組について計算した。近接原子の判定には、配位数計算と同様に動径分布関数の第一極小位置から決定したカットオフ距離を用いた。各三原子組についてなす角を求め、全ての該当する原子組に対してヒストグラム化することで結合角分布を得た。
+
+
+
+
+
+\section{Acknowledgements}
+
+The author's GitHub page is available at \url{https://github.com/haru2225}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\clearpage
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig1}
+\caption{ (a) Pressure dependence of XRD patterns of albite obtained from shock compression experiments using an X-ray free-electron laser. The diffraction peaks broaden with increasing pressure, indicating progressive amorphization of the crystal structure \cite{TakagiInReview}. (b) XRD patterns under high pressure obtained from the molecular dynamics simulations in this study.}
+\label{fig:xrd_experiment_md}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/Fig2}
+\caption{本研究の分子動力学計算から得られた長石の Hugoniot 関係と既往の衝撃圧縮実験との比較。(a) 曹長石の圧力--密度（$P$--$\rho$）関係、(b) 曹長石の圧力--圧縮率（$P$--$V_0/V$）関係、(c) 灰長石の圧力--密度関係、(d) 灰長石の圧力--圧縮率関係、(e) 曹灰長石の圧力--密度関係、(f) 曹灰長石の圧力--圧縮率関係を示す。赤色のシンボルおよび実線は本研究で得られた Hugoniot 状態、黒色のシンボルは既報の衝撃圧縮実験結果\cite{Marsh1980,McQueen1967,Ahrens1969}を示す。}
+\label{fig:hugoniot_experiment_md}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig3}
+\caption{ダイアプレクティックガラスと融液急冷ガラスの全構造因子 S(Q) の比較。(a) 曹長石、(b) 灰長石、(c) ラブラドライト}
+\label{fig:total_structure_factor}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/Fig4}
+\caption{曹長石ダイアプレクティックガラス（青）と融液急冷ガラス（橙）の部分構造因子の比較。上から順に Na--Na、Al--Al、Si--Si、O--O 部分構造因子を示す}
+\label{fig:partial_structure_factors_albite}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/Fig5}
+\caption{灰長石ダイアプレクティックガラス（橙）と融液急冷ガラス（青）の部分構造因子の比較。上から順に Ca--Ca、Al--Al、Si--Si、O--O 部分構造因子を示す}
+\label{fig:partial_structure_factors_anorthite}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/Fig6}
+\caption{ラブラドライトダイアプレティックガラス（橙）と融液急冷ガラス（青）の部分構造因子の比較。灰色は結晶の部分構造因子を示す。上から順に，Na--Na，Ca--Ca，Al--Al，Si--Si，O--O部分構造因子を示す。}
+\label{fig:partial_structure_factors_labradorite}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Si、Al、Na、およびCaの配位数分布。値は各元素に対する割合（\%）を示す。}
+\label{tab:coordination_number}
+\scriptsize
+\setstretch{1.0}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+ &  & \multicolumn{3}{c}{Albite} & \multicolumn{3}{c}{Anorthite} & \multicolumn{3}{c}{Plagioclase} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Element & Coordination & Crystal & Melt glass & 35 GPa & Crystal & Melt glass & 35 GPa & Crystal & Melt glass & 35 GPa \\
+\midrule
+Si & 4-coord. & 100.0 & 79.0 & 78.6 & 100.0 & 75.0 & 74.5 & 92.9 & 71.7 & 65.3 \\
+Si & 5-coord. & 0.0 & 17.7 & 19.2 & 0.0 & 21.4 & 21.8 & 0.0 & 24.6 & 29.1 \\
+Si & 6-coord. & 0.0 & 1.6 & 1.8 & 0.0 & 2.3 & 3.3 & 0.0 & 3.1 & 5.3 \\
+\midrule
+Al & 4-coord. & 100.0 & 38.9 & 34.6 & 100.0 & 37.4 & 33.0 & 97.4 & 40.0 & 36.0 \\
+Al & 5-coord. & 0.0 & 47.3 & 53.7 & 0.0 & 48.5 & 52.3 & 0.0 & 47.2 & 49.7 \\
+Al & 6-coord. & 0.0 & 10.9 & 10.7 & 0.0 & 11.9 & 14.0 & 0.0 & 10.8 & 13.1 \\
+\midrule
+Na & 7-coord. & 100.0 & 12.0 & 10.0 & -- & -- & -- & 92.3 & 17.3 & 17.6 \\
+Na & 8-coord. & 0.0 & 30.7 & 32.1 & -- & -- & -- & 0.0 & 40.1 & 39.2 \\
+Na & 9-coord. & 0.0 & 35.9 & 37.1 & -- & -- & -- & 0.0 & 29.9 & 30.1 \\
+\midrule
+Ca & 7-coord. & -- & -- & -- & 100.0 & 2.6 & 1.9 & 92.3 & 5.7 & 4.6 \\
+Ca & 8-coord. & -- & -- & -- & 0.0 & 17.6 & 17.6 & 0.0 & 28.1 & 26.4 \\
+Ca & 9-coord. & -- & -- & -- & 0.0 & 42.3 & 41.4 & 0.0 & 42.9 & 44.7 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.60\linewidth]{figures/Fig7}
+\caption{曹長石，灰長石およびラブラドライトにおけるダイアプレティックガラス（破線）と融液急冷ガラス（実線）の結合角分布の比較。各列は左から曹長石，灰長石，ラブラドライトを示し，各行は上段がO--Si--OおよびO--Al--O，下段がSi--O--SiおよびSi--O--Al結合角分布を示す。}
+\label{fig:crystal_comparison}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/Fig11}
+\caption{Pressure dependence of the Na--Na and Al--Al partial structure factors of albite diaplectic glass obtained 1 ns after compression by the Hugoniostat method. The gray curves show the initial crystal, and the colored curves show the compressed structures. The low-$Q$ peaks corresponding to the strong crystalline peaks decrease in intensity with increasing pressure but remain visible at high pressure.}
+\label{fig:pressure_dependence_partial_structure_factors_albite}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/Fig12}
+\caption{Pressure dependence of the Ca--Ca and Al--Al partial structure factors of anorthite diaplectic glass obtained 1 ns after compression by the Hugoniostat method. The gray curves show the initial crystal, and the colored curves show the compressed structures. The low-$Q$ peaks corresponding to the strong crystalline peaks decrease in intensity with increasing pressure but remain visible at high pressure.}
+\label{fig:pressure_dependence_partial_structure_factors_anorthite}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/Fig13}
+\caption{Pressure dependence of the Na--Na, Ca--Ca, and Si--Si partial structure factors of labradorite diaplectic glass obtained 1 ns after compression by the Hugoniostat method. The gray curves show the initial crystal, and the colored curves show the compressed structures. The low-$Q$ peaks corresponding to the strong crystalline peaks decrease in intensity with increasing pressure but remain visible at high pressure.}
+\label{fig:pressure_dependence_partial_structure_factors_labradorite}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig8}
+\caption{NEMDシミュレーションにより得られた曹長石の衝撃圧縮下における構造変化。（a）17 GPa、（b）25 GPa、（c）35 GPa、（d）50 GPaの結果を示す。左図はDG-CNN分類器により同定した各相の時間変化、中図は代表時刻におけるDG-CNN分類結果に基づく原子配置、右図は対応する動径分布関数（RDF）を示す。左図中の破線は、中図および右図に示した代表時刻を表す}
+\label{fig:nemd_shock_structural_changes_albite}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig9}
+\caption{NEMDシミュレーションにより得られた灰長石の衝撃圧縮下における構造変化。（a）17 GPa、（b）25 GPa、（c）35 GPa、（d）50 GPaの結果を示す。左図はDG-CNN分類器により同定した各相の時間変化、中図は代表時刻におけるDG-CNN分類結果に基づく原子配置、右図は対応する動径分布関数（RDF）を示す。左図中の破線は、中図および右図に示した代表時刻を表す}
+\label{fig:nemd_shock_structural_changes_anorthite}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/Fig10}
+\caption{NEMDシミュレーションにより得られたラブラドライトの衝撃圧縮下における構造変化。（a）17 GPa、（b）25 GPa、（c）35 GPa、（d）50 GPaの結果を示す。左図はDG-CNN分類器により同定した各相の時間変化、中図は代表時刻におけるDG-CNN分類結果に基づく原子配置、右図は対応する動径分布関数（RDF）を示す。左図中の破線は、中図および右図に示した代表時刻を表す}
+\label{fig:nemd_shock_structural_changes_labradorite}
+\end{figure}
+
+\clearpage
+
+\end{document}
