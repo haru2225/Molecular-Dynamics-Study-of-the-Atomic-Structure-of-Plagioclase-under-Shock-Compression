@@ -3,7 +3,7 @@ units           metal
 atom_style      charge
 boundary        p p p
 
-read_data       /home/naoko-takahashi/haruto/NEMD/Shock60/albite-data101     # 1=Na, 2=Al, 3=Si, 4=O
+read_data       albite-data101     # 1=Na, 2=Al, 3=Si, 4=O
 
 mass 1 22.98977
 mass 2 26.981538
@@ -16,7 +16,7 @@ set type 3 charge 2.4
 set type 4 charge -1.2
 
 variable        rvdw equal 7.0
-variable        potdir string /home/naoko-takahashi/haruto/NEMD/BMP
+variable        potdir string potential
 pair_style hybrid/overlay coul/dsf 0.2 12.0 table spline 10000 buck ${rvdw} nb3b/screened
 
 pair_coeff * * coul/dsf
@@ -30,7 +30,7 @@ pair_coeff    3   3   buck  7.093669 0.975598 0.0
 pair_coeff    3   2   buck  8.090830 0.521919 0.0
 pair_coeff    2   2   buck  7.059690 0.919844 0.0
 
-pair_coeff * * nb3b/screened /home/naoko-takahashi/haruto/NEMD/BMP/BMP.nb3b.shrm NULL NULL Si O
+pair_coeff * * nb3b/screened ${potdir}/BMP.nb3b.shrm NULL NULL Si O
 
 neighbor         2 bin
 neigh_modify     every 1 delay 0 check yes
@@ -72,15 +72,15 @@ compute msdSi  gSi msd com yes
 compute msdAl  gAl msd com yes
 compute msdNa  gNa msd com yes
 
-fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file /home/naoko-takahashi/haruto/NEMD/check/albite_melt_quench_glass/msd-O-glass.dat
-fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file /home/naoko-takahashi/haruto/NEMD/check/albite_melt_quench_glass/msd-Si-glass.dat
-fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file /home/naoko-takahashi/haruto/NEMD/check/albite_melt_quench_glass/msd-Al-glass.dat
-fix outNa gNa ave/time 100 10 1000 c_msdNa[4] file /home/naoko-takahashi/haruto/NEMD/check/albite_melt_quench_glass/msd-Na-glass.dat
+fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file outputs/msd-O-glass.dat
+fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file outputs/msd-Si-glass.dat
+fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file outputs/msd-Al-glass.dat
+fix outNa gNa ave/time 100 10 1000 c_msdNa[4] file outputs/msd-Na-glass.dat
 
-dump 1 all xyz 10000 /home/naoko-takahashi/haruto/NEMD/check/albite_melt_quench_glass/albite-melt-quench.xyz
+dump 1 all xyz 10000 outputs/albite-melt-quench.xyz
 dump_modify 1 element Na Al Si O
 
 run 50000
 
-write_data /home/naoko-takahashi/haruto/NEMD/check/albite_melt_quench_glass/albite-glass-final.data
-write_restart /home/naoko-takahashi/haruto/NEMD/check/albite_melt_quench_glass/albite-glass-final.restart
+write_data outputs/albite-glass-final.data
+write_restart outputs/albite-glass-final.restart

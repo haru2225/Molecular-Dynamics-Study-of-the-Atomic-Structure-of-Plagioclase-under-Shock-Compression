@@ -1,0 +1,19 @@
+{
+  "title": "Molecular Dynamics Inputs for the Atomic Structure of Plagioclase under Shock Compression",
+  "description": "LAMMPS input files and starting structures for molecular-dynamics simulations of albite, anorthite, and labradorite under shock compression and melt-quench conditions.",
+  "creators": [
+    {
+      "name": "Kono, Haruto"
+    }
+  ],
+  "keywords": [
+    "molecular dynamics",
+    "LAMMPS",
+    "plagioclase",
+    "shock compression",
+    "mineral physics"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open"
+}

@@ -3,7 +3,7 @@ units           metal
 atom_style      charge
 boundary        p p p
 
-read_data       /home/naoko-takahashi/haruto/NEMD/check/plagioclase_shock60_pressure_sweep/35GPa/data-plagio-collapsed
+read_data       data-labradorite
 
 mass 1 28.0855
 mass 2 15.9994
@@ -18,7 +18,7 @@ set type 4 charge 0.6
 set type 5 charge 1.2
 
 variable        rvdw equal 7.0
-variable        potdir string /home/naoko-takahashi/haruto/NEMD/BMP
+variable        potdir string potential
 pair_style hybrid/overlay coul/dsf 0.2 12.0 table spline 10000 buck ${rvdw} nb3b/screened
 
 pair_coeff * * coul/dsf
@@ -33,7 +33,7 @@ pair_coeff    1   1   buck  7.093669 0.975598 0.0
 pair_coeff    1   3   buck  8.090830 0.521919 0.0
 pair_coeff    3   3   buck  7.059690 0.919844 0.0
 
-pair_coeff * * nb3b/screened /home/naoko-takahashi/haruto/NEMD/BMP/BMP.nb3b.shrm Si O NULL NULL NULL
+pair_coeff * * nb3b/screened ${potdir}/BMP.nb3b.shrm Si O NULL NULL NULL
 
 neighbor         2 bin
 neigh_modify     every 1 delay 0 check yes
@@ -74,15 +74,15 @@ compute msdCa  gCa msd com yes
 
 variable Dall_2pt equal c_msdAll[4]/6/(step*dt+1.0e-6)
 
-fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file /home/naoko-takahashi/haruto/NEMD/check/plagioclase_shock60_pressure_sweep/35GPa/msd-O-35GPa-10k.dat
-fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file /home/naoko-takahashi/haruto/NEMD/check/plagioclase_shock60_pressure_sweep/35GPa/msd-Si-35GPa-10k.dat
-fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file /home/naoko-takahashi/haruto/NEMD/check/plagioclase_shock60_pressure_sweep/35GPa/msd-Al-35GPa-10k.dat
-fix outNa gNa ave/time 100 10 1000 c_msdNa[4] file /home/naoko-takahashi/haruto/NEMD/check/plagioclase_shock60_pressure_sweep/35GPa/msd-Na-35GPa-10k.dat
-fix outCa gCa ave/time 100 10 1000 c_msdCa[4] file /home/naoko-takahashi/haruto/NEMD/check/plagioclase_shock60_pressure_sweep/35GPa/msd-Ca-35GPa-10k.dat
+fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file outputs/msd-O-35GPa-10k.dat
+fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file outputs/msd-Si-35GPa-10k.dat
+fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file outputs/msd-Al-35GPa-10k.dat
+fix outNa gNa ave/time 100 10 1000 c_msdNa[4] file outputs/msd-Na-35GPa-10k.dat
+fix outCa gCa ave/time 100 10 1000 c_msdCa[4] file outputs/msd-Ca-35GPa-10k.dat
 
 thermo 1000
 thermo_style custom step temp pzz v_tau lz lx ly xy xz yz vol c_msdAll[4] v_Dall_2pt
 
-dump 1 all custom 10000 /home/naoko-takahashi/haruto/NEMD/check/plagioclase_shock60_pressure_sweep/35GPa/plagioclase-shock-35GPa-10k.dump id type q x y z
+dump 1 all custom 10000 outputs/plagioclase-shock-35GPa-10k.dump id type q x y z
 dump_modify 1 sort id
 run 1250000

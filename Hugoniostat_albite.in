@@ -22,7 +22,7 @@ set type 4 charge -1.2     # O
 # BMP potential for Na-Al-Si-O
 # -----------------------------
 variable        rvdw equal 7.0
-variable        potdir string ../BMP
+variable        potdir string potential
 pair_style hybrid/overlay coul/dsf 0.2 12.0 table spline 10000 buck ${rvdw} nb3b/screened #nb3b/harmonic
 
 pair_coeff * * coul/dsf
@@ -36,7 +36,7 @@ pair_coeff    3   3   buck  7.093669 0.975598 0.0     # Si–Si
 pair_coeff    3   2   buck  8.090830 0.521919 0.0     # Si–Al
 pair_coeff    2   2   buck  7.059690 0.919844 0.0     # Al–Al
 
-pair_coeff * * nb3b/screened /home/naoko-takahashi/haruto/NEMD/BMP/BMP.nb3b.shrm NULL NULL Si O
+pair_coeff * * nb3b/screened ${potdir}/BMP.nb3b.shrm NULL NULL Si O
 
 # neighbor lists
 neighbor         2 bin
@@ -84,16 +84,16 @@ compute msdNa  gNa msd com yes
 variable Dall_2pt equal c_msdAll[4]/6/(step*dt+1.0e-6)
 
 # --- averaged MSD output ---
-fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file msd-O-600ns.dat
-fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file msd-Si-600ns.dat
-fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file msd-Al-600ns.dat
-fix outNa gNa ave/time 100 10 1000 c_msdNa[4] file msd-Na-600ns.dat
+fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file outputs/msd-O-600ns.dat
+fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file outputs/msd-Si-600ns.dat
+fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file outputs/msd-Al-600ns.dat
+fix outNa gNa ave/time 100 10 1000 c_msdNa[4] file outputs/msd-Na-600ns.dat
 
 thermo 100000
 thermo_style custom step temp pzz v_tau lz lx ly xy xz yz vol c_msdAll[4] v_Dall_2pt
 
 
-dump 1  all xyz 1000000 albite-shock-35GPa-shock-600ns.xyz
+dump 1  all xyz 1000000 outputs/albite-shock-35GPa-shock-600ns.xyz
 run 30000000
 
 

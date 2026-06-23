@@ -1,10 +1,10 @@
 # Auto-generated Shock60 Hugoniostat input
-# Source template: /home/naoko-takahashi/haruto/NEMD/Shock-Anor/test-hug10.lj
+# Hugoniostat input for anorthite.
 units           metal
 atom_style      charge
 boundary        p p p
 
-read_data       /home/naoko-takahashi/haruto/NEMD/Shock-Anor/data-anorthite     # Ca=1, Al=2, Si=3, O=4
+read_data       data-anorthite     # Ca=1, Al=2, Si=3, O=4
 
 mass 1 40.078000
 mass 2 26.981538
@@ -17,7 +17,7 @@ set type 3 charge 2.4
 set type 4 charge -1.2
 
 variable        rvdw equal 7.0
-variable        potdir string /home/naoko-takahashi/haruto/NEMD/BMP
+variable        potdir string potential
 pair_style hybrid/overlay coul/dsf 0.2 12.0 table spline 10000 buck ${rvdw} nb3b/screened
 
 pair_coeff * * coul/dsf
@@ -31,7 +31,7 @@ pair_coeff    3   3   buck  7.093669 0.975598 0.0
 pair_coeff    3   2   buck  8.090830 0.521919 0.0
 pair_coeff    2   2   buck  7.059690 0.919844 0.0
 
-pair_coeff * * nb3b/screened /home/naoko-takahashi/haruto/NEMD/BMP/BMP.nb3b.shrm NULL NULL Si O
+pair_coeff * * nb3b/screened ${potdir}/BMP.nb3b.shrm NULL NULL Si O
 
 neighbor         2 bin
 neigh_modify     every 1 delay 0 check yes
@@ -70,13 +70,13 @@ compute msdType1 gType1 msd com yes
 
 variable Dall_2pt equal c_msdAll[4]/6/(step*dt+1.0e-6)
 
-fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file /home/naoko-takahashi/haruto/NEMD/check/anorthite_shock60_pressure_sweep/30GPa/msd-O-30GPa-100k.dat
-fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file /home/naoko-takahashi/haruto/NEMD/check/anorthite_shock60_pressure_sweep/30GPa/msd-Si-30GPa-100k.dat
-fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file /home/naoko-takahashi/haruto/NEMD/check/anorthite_shock60_pressure_sweep/30GPa/msd-Al-30GPa-100k.dat
-fix outType1 gType1 ave/time 100 10 1000 c_msdType1[4] file /home/naoko-takahashi/haruto/NEMD/check/anorthite_shock60_pressure_sweep/30GPa/msd-Ca-30GPa-100k.dat
+fix outO  gO  ave/time 100 10 1000 c_msdO[4]  file outputs/msd-O-30GPa-100k.dat
+fix outSi gSi ave/time 100 10 1000 c_msdSi[4] file outputs/msd-Si-30GPa-100k.dat
+fix outAl gAl ave/time 100 10 1000 c_msdAl[4] file outputs/msd-Al-30GPa-100k.dat
+fix outType1 gType1 ave/time 100 10 1000 c_msdType1[4] file outputs/msd-Ca-30GPa-100k.dat
 
 thermo 1000
 thermo_style custom step temp pzz v_tau v_us v_up lz lx ly xy xz yz vol c_msdAll[4] v_Dall_2pt
 
-dump 1 all xyz 10000 /home/naoko-takahashi/haruto/NEMD/check/anorthite_shock60_pressure_sweep/30GPa/anorthite-shock-30GPa-100k.xyz
+dump 1 all xyz 10000 outputs/anorthite-shock-30GPa-100k.xyz
 run 10000

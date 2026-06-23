@@ -1,0 +1,5 @@
+outputs/
+log.lammps
+*.restart
+*.dump
+*.xyz
