@@ -25,9 +25,11 @@ class Restored_Model:
 
         self.model = DGCNN_cls(self.settings, self.settings["num_outputs"])
         model_fname = "torch_checkpoint_best.tar"
-        state_dict = torch.load(os.path.join(model_dir, model_fname))[
-            "model_state_dict"
-        ]
+        state_dict = torch.load(
+            os.path.join(model_dir, model_fname),
+            map_location=self.device,
+            weights_only=True,
+        )["model_state_dict"]
         torch.nn.modules.utils.consume_prefix_in_state_dict_if_present(
             state_dict, prefix="module."
         )
@@ -59,7 +61,7 @@ class DGCNN_cls(nn.Module):
                 idx = DGCNN_cls.knn(x, k=k)  # (batch_size, num_points, k)
             else:
                 idx = DGCNN_cls.knn(x[:, 6:], k=k)
-        device = torch.device("cuda")
+        device = x.device
         # print('Using GPU : ' + str(torch.cuda.current_device()) + ' from ' + str(torch.cuda.device_count()) + ' devices')
 
         idx_base = (

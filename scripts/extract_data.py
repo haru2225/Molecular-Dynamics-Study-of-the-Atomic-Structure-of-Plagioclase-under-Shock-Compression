@@ -23,9 +23,14 @@ class OVITO_dataset:
         os.system("mkdir -p "+self.settings["odir"])
 
     def _find_max_frames(self, factor):
-        v0 = self.pipe.compute(0).cell.volume
+        first = self.pipe.compute(0)
+        if first.cell is None or first.cell.volume is None:
+            return self.pipe.source.num_frames
+        v0 = first.cell.volume
         for i in range(self.pipe.source.num_frames):
             data = self.pipe.compute(i)
+            if data.cell is None or data.cell.volume is None:
+                return self.pipe.source.num_frames
             if data.cell.volume / v0 > factor:
                 return i
         return self.pipe.source.num_frames
@@ -114,15 +119,19 @@ def construct_settings(settings):
     settings["uniform"] = bool(settings["uniform"])
 
     filenames = []
+    readable_exts = {".xyz", ".extxyz"}
 
-    usetxt=False
-    
-    files = os.listdir(settings["prepath"]+settings["fdir"])
+    files = os.listdir(settings["prepath"] + settings["fdir"])
 
     for f in files:
-        filenames.append(os.path.join(
-                prepath, settings["phase"], f
-        ))
+        if os.path.splitext(f)[1].lower() not in readable_exts:
+            continue
+        filenames.append(os.path.join(prepath, settings["phase"], f))
+    filenames.sort()
+    if not filenames:
+        raise FileNotFoundError(
+            f"No OVITO-readable structure files found in {settings['prepath'] + settings['fdir']}"
+        )
 
 
     settings["fname"] = filenames
@@ -168,4 +177,3 @@ def main(structurename,points,prepath):
 if __name__ == "__main__":
     prepath = os.getcwd()+"/md_training_data/"
     main(sys.argv[1],int(sys.argv[2]),prepath)
-

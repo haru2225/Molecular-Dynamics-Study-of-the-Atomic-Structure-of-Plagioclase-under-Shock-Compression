@@ -25,6 +25,15 @@ import glob
 import sys
 
 
+def get_cuda_device():
+    if not torch.cuda.is_available():
+        raise RuntimeError(
+            "CUDA GPU is required for training, but torch.cuda.is_available() is False. "
+            "Check NVIDIA driver visibility, CUDA_VISIBLE_DEVICES, or run this in a GPU-enabled environment."
+        )
+    return torch.device("cuda")
+
+
 class TrainingBase:
     def __init__(self):
         self.time = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -136,12 +145,14 @@ class ContinueTraining(TrainingBase):
 
         checkpoint = self.load_checkpoint()
 
-        device = torch.device("cuda")
+        device = get_cuda_device()
+        print("Using GPU:", torch.cuda.get_device_name(device))
         self.model = DGCNN_cls(self.settings, output_channels=dataset.num_outputs)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.to(device)
 
-        self.model = nn.DataParallel(self.model)
+        if torch.cuda.device_count() > 1:
+            self.model = nn.DataParallel(self.model)
         self.model = self.model.float()
 
         self.opt = optim.Adam(
@@ -321,11 +332,13 @@ class Train(TrainingBase):
             drop_last=False,
         )
 
-        device = torch.device("cuda")
+        device = get_cuda_device()
+        print("Using GPU:", torch.cuda.get_device_name(device))
         self.model = DGCNN_cls(self.settings, output_channels=dataset.num_outputs)
         self.model.to(device)
 
-        self.model = nn.DataParallel(self.model)
+        if torch.cuda.device_count() > 1:
+            self.model = nn.DataParallel(self.model)
         self.model = self.model.float()
 
         self.opt = optim.Adam(
@@ -508,4 +521,3 @@ def initial_run(points):
 if __name__ == "__main__":
     # continue_run("training/20220829-094622")
     initial_run(sys.argv[1])
-

@@ -1,0 +1,14 @@
+# Generated data and training artifacts in scripts/
+1000000_64/
+logs/
+training/
+sampled_phase_fractions/
+md_training_data
+md_training_data8/
+
+# Large molecular dynamics inputs/trajectories
+*.lammpstrj
+*.shockNEMD*.data
+
+# Local notes
+memo
