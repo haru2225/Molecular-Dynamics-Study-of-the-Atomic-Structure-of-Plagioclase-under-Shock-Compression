@@ -1,0 +1,132 @@
+START: python rdf_sova_no_pbc.py albite 17 progress --progress-step 1300
+START: python rdf_sova_no_pbc.py albite 17 full
+START: python rdf_sova_no_pbc.py albite 17 initial
+START: python rdf_sova_no_pbc.py albite 17 after_full
+START: python rdf_sova_no_pbc.py albite 25 initial
+START: python rdf_sova_no_pbc.py albite 25 progress --progress-step 1200
+END: python rdf_sova_no_pbc.py albite 25 initial
+START: python rdf_sova_no_pbc.py albite 25 full
+END: python rdf_sova_no_pbc.py albite 17 initial
+START: python rdf_sova_no_pbc.py albite 25 after_full
+END: python rdf_sova_no_pbc.py albite 25 progress --progress-step 1200
+START: python rdf_sova_no_pbc.py albite 35 initial
+END: python rdf_sova_no_pbc.py albite 17 full
+START: python rdf_sova_no_pbc.py albite 35 progress --progress-step 1000
+END: python rdf_sova_no_pbc.py albite 17 progress --progress-step 1300
+START: python rdf_sova_no_pbc.py albite 35 full
+END: python rdf_sova_no_pbc.py albite 17 after_full
+START: python rdf_sova_no_pbc.py albite 35 after_full
+END: python rdf_sova_no_pbc.py albite 35 initial
+START: python rdf_sova_no_pbc.py albite 50 initial
+END: python rdf_sova_no_pbc.py albite 25 full
+START: python rdf_sova_no_pbc.py albite 50 progress --progress-step 2100
+END: python rdf_sova_no_pbc.py albite 35 progress --progress-step 1000
+START: python rdf_sova_no_pbc.py albite 50 full
+END: python rdf_sova_no_pbc.py albite 25 after_full
+START: python rdf_sova_no_pbc.py albite 50 after_full
+END: python rdf_sova_no_pbc.py albite 35 full
+START: python rdf_sova_no_pbc.py anorthite 17 initial
+Traceback (most recent call last):
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 161, in main
+    write_rdf(dump, step, TYPE_TO_SYMBOL[args.material], args.outdir / f"{stem}_rdf.csv", args.dr, args.rmax)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 133, in write_rdf
+    rdf_table = compute_rdf_table(dump_path, target_step, type_to_symbol, dr, rmax, partial=True)
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 115, in compute_rdf_table
+    raise ValueError(f"Step {target_step} is not present in {dump_path}")
+ValueError: Step 2100 is not present in shockz-50GPa.lammpstrj
+END: python rdf_sova_no_pbc.py albite 50 progress --progress-step 2100
+START: python rdf_sova_no_pbc.py anorthite 17 progress --progress-step 1600
+Traceback (most recent call last):
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 161, in main
+    write_rdf(dump, step, TYPE_TO_SYMBOL[args.material], args.outdir / f"{stem}_rdf.csv", args.dr, args.rmax)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 133, in write_rdf
+    rdf_table = compute_rdf_table(dump_path, target_step, type_to_symbol, dr, rmax, partial=True)
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 115, in compute_rdf_table
+    raise ValueError(f"Step {target_step} is not present in {dump_path}")
+ValueError: Step 2600 is not present in shockz-50GPa.lammpstrj
+END: python rdf_sova_no_pbc.py albite 50 full
+START: python rdf_sova_no_pbc.py anorthite 17 full
+Traceback (most recent call last):
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 161, in main
+    write_rdf(dump, step, TYPE_TO_SYMBOL[args.material], args.outdir / f"{stem}_rdf.csv", args.dr, args.rmax)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 133, in write_rdf
+    rdf_table = compute_rdf_table(dump_path, target_step, type_to_symbol, dr, rmax, partial=True)
+  File "/home/naoko-takahashi/haruto/NEMD/shock/rdf_sova_no_pbc.py", line 115, in compute_rdf_table
+    raise ValueError(f"Step {target_step} is not present in {dump_path}")
+ValueError: Step 3600 is not present in shockz-50GPa.lammpstrj
+END: python rdf_sova_no_pbc.py albite 50 initial
+START: python rdf_sova_no_pbc.py anorthite 17 after_full
+END: python rdf_sova_no_pbc.py albite 50 after_full
+START: python rdf_sova_no_pbc.py anorthite 25 initial
+END: python rdf_sova_no_pbc.py albite 35 after_full
+START: python rdf_sova_no_pbc.py anorthite 25 progress --progress-step 1300
+END: python rdf_sova_no_pbc.py anorthite 17 initial
+START: python rdf_sova_no_pbc.py anorthite 25 full
+END: python rdf_sova_no_pbc.py anorthite 25 initial
+START: python rdf_sova_no_pbc.py anorthite 25 after_full
+END: python rdf_sova_no_pbc.py anorthite 17 progress --progress-step 1600
+START: python rdf_sova_no_pbc.py anorthite 35 initial
+END: python rdf_sova_no_pbc.py anorthite 17 full
+START: python rdf_sova_no_pbc.py anorthite 35 progress --progress-step 1100
+END: python rdf_sova_no_pbc.py anorthite 25 progress --progress-step 1300
+START: python rdf_sova_no_pbc.py anorthite 35 full
+END: python rdf_sova_no_pbc.py anorthite 17 after_full
+START: python rdf_sova_no_pbc.py anorthite 35 after_full
+END: python rdf_sova_no_pbc.py anorthite 35 initial
+START: python rdf_sova_no_pbc.py anorthite 50 initial
+END: python rdf_sova_no_pbc.py anorthite 25 full
+START: python rdf_sova_no_pbc.py anorthite 50 progress --progress-step 800
+END: python rdf_sova_no_pbc.py anorthite 25 after_full
+START: python rdf_sova_no_pbc.py anorthite 50 full
+END: python rdf_sova_no_pbc.py anorthite 35 progress --progress-step 1100
+START: python rdf_sova_no_pbc.py anorthite 50 after_full
+END: python rdf_sova_no_pbc.py anorthite 35 full
+START: python rdf_sova_no_pbc.py labradorite 17 initial
+END: python rdf_sova_no_pbc.py anorthite 50 initial
+START: python rdf_sova_no_pbc.py labradorite 17 progress --progress-step 1000
+END: python rdf_sova_no_pbc.py anorthite 35 after_full
+START: python rdf_sova_no_pbc.py labradorite 17 full
+END: python rdf_sova_no_pbc.py anorthite 50 full
+START: python rdf_sova_no_pbc.py labradorite 17 after_full
+END: python rdf_sova_no_pbc.py anorthite 50 progress --progress-step 800
+START: python rdf_sova_no_pbc.py labradorite 25 initial
+END: python rdf_sova_no_pbc.py anorthite 50 after_full
+START: python rdf_sova_no_pbc.py labradorite 25 progress --progress-step 1100
+END: python rdf_sova_no_pbc.py labradorite 17 initial
+START: python rdf_sova_no_pbc.py labradorite 25 full
+END: python rdf_sova_no_pbc.py labradorite 25 initial
+START: python rdf_sova_no_pbc.py labradorite 25 after_full
+END: python rdf_sova_no_pbc.py labradorite 17 full
+START: python rdf_sova_no_pbc.py labradorite 35 initial
+END: python rdf_sova_no_pbc.py labradorite 17 after_full
+START: python rdf_sova_no_pbc.py labradorite 35 progress --progress-step 800
+END: python rdf_sova_no_pbc.py labradorite 17 progress --progress-step 1000
+START: python rdf_sova_no_pbc.py labradorite 35 full
+END: python rdf_sova_no_pbc.py labradorite 25 progress --progress-step 1100
+START: python rdf_sova_no_pbc.py labradorite 35 after_full
+END: python rdf_sova_no_pbc.py labradorite 25 full
+START: python rdf_sova_no_pbc.py labradorite 50 initial
+END: python rdf_sova_no_pbc.py labradorite 35 initial
+START: python rdf_sova_no_pbc.py labradorite 50 progress --progress-step 800
+END: python rdf_sova_no_pbc.py labradorite 25 after_full
+START: python rdf_sova_no_pbc.py labradorite 50 full
+END: python rdf_sova_no_pbc.py labradorite 35 progress --progress-step 800
+START: python rdf_sova_no_pbc.py labradorite 50 after_full
+END: python rdf_sova_no_pbc.py labradorite 35 full
+END: python rdf_sova_no_pbc.py labradorite 35 after_full
+END: python rdf_sova_no_pbc.py labradorite 50 initial
+END: python rdf_sova_no_pbc.py labradorite 50 full
+END: python rdf_sova_no_pbc.py labradorite 50 progress --progress-step 800
+END: python rdf_sova_no_pbc.py labradorite 50 after_full

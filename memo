@@ -1,0 +1,18 @@
+HWLOC_COMPONENTS=-gl /usr/bin/mpirun.openmpi --oversubscribe -np 16 /usr/bin/lmp -in shockz-albite-17GPa.in
+
+
+albite-17GPa-step:3100までの計算
+anorthite-17Pa-step4100まで計算
+lab-17GPa-step5900まで計算
+
+albite-25GPa-step3100まで計算
+anorthite-25GPa-step3100まで計算
+lab-25GPa-step3100まで計算
+
+albite-35GPa-step2800まで計算
+anorthite-35GPa-step3100まで計算
+lab-35GPa-step3300まで計算
+
+albite-50GPa-step3100まで計算
+anorthite-50GPa-step3100まで計算a
+

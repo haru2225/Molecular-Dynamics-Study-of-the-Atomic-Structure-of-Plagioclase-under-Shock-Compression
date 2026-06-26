@@ -1,0 +1,4 @@
+units metal
+atom_style charge
+boundary p p m
+read_data albite-data101.shockNEMD_x3y2z8.data

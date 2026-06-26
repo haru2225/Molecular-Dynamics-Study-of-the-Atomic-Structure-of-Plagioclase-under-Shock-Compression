@@ -3,3 +3,8 @@ log.lammps
 *.restart
 *.dump
 *.xyz
+__pycache__/
+*.pyc
+*.lammpstrj
+voronoi_neighbors_*.dat
+data-plagio-collapsed.shockNEMD_x2y2z12.data

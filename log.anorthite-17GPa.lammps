@@ -1,0 +1,333 @@
+LAMMPS (7 Feb 2024 - Update 1)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:98)
+  using 1 OpenMP thread(s) per MPI task
+units metal
+atom_style charge
+# Keep z nonperiodic, but allow the box to expand so shocked/free-surface
+# atoms are not deleted when they leave the initial bounds.
+boundary p p m
+
+# Input LAMMPS data file (convert from extxyz beforehand)
+variable datafile string data-anorthite.shockNEMD_x2y2z7.data
+read_data ${datafile}
+read_data data-anorthite.shockNEMD_x2y2z7.data
+Reading data file ...
+  triclinic box = (-14.827054 -17.651848 0) to (182.9106 194.17033 1594.423) with tilt (-19.813008 -212.40946 -8.1397679)
+  1 by 2 by 8 MPI processor grid
+  reading atoms ...
+  1677312 atoms
+  read_data CPU = 6.918 seconds
+
+# ---------- masses ----------
+mass 1 40.078000   # Ca
+mass 2 26.981538   # Al
+mass 3 28.085500   # Si
+mass 4 15.999400   # O
+
+# ---------- charges ----------
+set type 1 charge  1.2    # Ca
+Setting atom values ...
+  129024 settings made for charge
+set type 2 charge  1.8    # Al
+Setting atom values ...
+  258048 settings made for charge
+set type 3 charge  2.4    # Si
+Setting atom values ...
+  258048 settings made for charge
+set type 4 charge -1.2    # O
+Setting atom values ...
+  1032192 settings made for charge
+
+# ---------- potential files ----------
+variable potdir string ../BMP
+variable rvdw equal 7.0
+
+pair_style hybrid/overlay coul/dsf 0.2 12.0 table spline 10000 buck ${rvdw} nb3b/screened
+pair_style hybrid/overlay coul/dsf 0.2 12.0 table spline 10000 buck 7 nb3b/screened
+pair_coeff * * coul/dsf
+
+# ---------- 2-body tables ----------
+pair_coeff 3 4 table ${potdir}/Table_PMMCS-Si-O.dat albe ${rvdw}
+pair_coeff 3 4 table ../BMP/Table_PMMCS-Si-O.dat albe ${rvdw}
+pair_coeff 3 4 table ../BMP/Table_PMMCS-Si-O.dat albe 7
+WARNING: 3 of 3995 force values in table albe are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/pair_table.cpp:466)
+pair_coeff 4 4 table ${potdir}/Table_PMMCS-O-O.dat  albe ${rvdw}
+pair_coeff 4 4 table ../BMP/Table_PMMCS-O-O.dat  albe ${rvdw}
+pair_coeff 4 4 table ../BMP/Table_PMMCS-O-O.dat  albe 7
+WARNING: 10 of 3995 force values in table albe are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/pair_table.cpp:466)
+pair_coeff 1 4 table ${potdir}/Table_PMMCS-Ca-O.dat albe ${rvdw}
+pair_coeff 1 4 table ../BMP/Table_PMMCS-Ca-O.dat albe ${rvdw}
+pair_coeff 1 4 table ../BMP/Table_PMMCS-Ca-O.dat albe 7
+WARNING: 3 of 3995 force values in table albe are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/pair_table.cpp:466)
+pair_coeff 2 4 table ${potdir}/Table_PMMCS-Al-O.dat albe ${rvdw}
+pair_coeff 2 4 table ../BMP/Table_PMMCS-Al-O.dat albe ${rvdw}
+pair_coeff 2 4 table ../BMP/Table_PMMCS-Al-O.dat albe 7
+WARNING: 4 of 3995 force values in table albe are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/pair_table.cpp:466)
+
+# ---------- extra Buckingham ----------
+pair_coeff 3 3 buck 7.093669 0.975598 0.0
+pair_coeff 2 3 buck 8.090830 0.521919 0.0
+pair_coeff 2 2 buck 7.059690 0.919844 0.0
+
+# ---------- 3-body ----------
+# type mapping: 1=Ca 2=Al 3=Si 4=O
+pair_coeff * * nb3b/screened ${potdir}/BMP.nb3b.shrm NULL NULL Si O
+pair_coeff * * nb3b/screened ../BMP/BMP.nb3b.shrm NULL NULL Si O
+
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+
+thermo 100
+timestep 0.005
+
+
+# ----------------- Thermal Equilibration Section -----------------
+variable Teq equal 300.0
+velocity all create ${Teq} 12345 mom yes rot no dist gaussian
+velocity all create 300 12345 mom yes rot no dist gaussian
+
+
+fix eq_nvt all nvt temp ${Teq} ${Teq} 0.1
+fix eq_nvt all nvt temp 300 ${Teq} 0.1
+fix eq_nvt all nvt temp 300 300 0.1
+run 150
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 14
+  ghost atom cutoff = 14
+  binsize = 7, bins = 62 32 228
+  5 neighbor lists, perpetual/occasional/extra = 5 0 0
+  (1) pair coul/dsf, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton/tri
+      stencil: half/bin/3d/tri
+      bin: standard
+  (2) pair table, perpetual, skip trim from (1)
+      attributes: half, newton on, cut 9
+      pair build: skip/trim
+      stencil: none
+      bin: none
+  (3) pair buck, perpetual, skip trim from (1)
+      attributes: half, newton on, cut 9
+      pair build: skip/trim
+      stencil: none
+      bin: none
+  (4) pair nb3b/screened, perpetual, skip from (5)
+      attributes: full, newton on, cut 5.3
+      pair build: skip
+      stencil: none
+      bin: none
+  (5) neighbor class addition, perpetual
+      attributes: full, newton on, cut 5.3
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 32.97 | 310.7 | 878.7 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+         0   300           -24312248       0             -24247205      -22544.037      66789081     
+       100   338.34387     -24340986       0             -24267630      -6384.3227      66848203     
+       150   309.38287     -24343434       0             -24276357      -4479.6357      66834981     
+Loop time of 840.007 on 16 procs for 150 steps with 1677312 atoms
+
+Performance: 0.077 ns/day, 311.114 hours/ns, 0.179 timesteps/s, 299.517 katom-step/s
+26.2% CPU use with 16 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0010979  | 188.06     | 574.83     |1811.5 | 22.39
+Neigh   | 0.007146   | 49.382     | 157.42     | 933.5 |  5.88
+Comm    | 0.18073    | 76.37      | 366.36     |1365.1 |  9.09
+Output  | 0.017865   | 0.02016    | 0.023525   |   1.2 |  0.00
+Modify  | 2.3747     | 524.2      | 837.4      |1765.1 | 62.40
+Other   |            | 1.969      |            |       |  0.23
+
+Nlocal:         104832 ave      314512 max           0 min
+Histogram: 10 0 0 0 0 0 2 0 0 4
+Nghost:        63255.7 ave      206517 max           0 min
+Histogram: 10 0 0 0 0 0 2 0 2 2
+Neighs:    4.51511e+07 ave 1.36696e+08 max           0 min
+Histogram: 10 0 0 0 0 0 2 0 0 4
+
+Total # of neighbors = 7.2241698e+08
+Ave neighs/atom = 430.69923
+Neighbor list builds = 23
+Dangerous builds = 0
+unfix eq_nvt
+reset_timestep 0
+
+# ----------------- Shock Section -----------------
+# Piston atoms: z <= zlo + piston_width (box units)
+variable piston_width equal 7.5
+variable piston_hi equal 5
+region piston_reg block INF INF INF INF INF ${piston_hi} units box
+region piston_reg block INF INF INF INF INF 5 units box
+group  piston region piston_reg
+14778 atoms in group piston
+group  mobile subtract all piston
+1662534 atoms in group mobile
+
+# Use the actual initial atom extent, not box zhi, because triclinic/converted
+# data can leave a large empty z range above the sample.
+variable zpos atom z
+compute initial_zmax mobile reduce max v_zpos
+thermo_style custom step c_initial_zmax
+run 0 post no
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 32.99 | 311.7 | 882.1 Mbytes
+   Step     c_initial_zmax
+         0   532.8333     
+Loop time of 2.44366e-05 on 16 procs for 0 steps with 1677312 atoms
+
+
+fix int_mobile mobile nve
+compute t_mobile mobile temp
+thermo_style custom step c_t_mobile pe etotal press
+
+# ----------------- z-Slab Diagnostics -----------------
+variable nz equal 150
+variable dz equal 1.0/${nz}
+variable dz equal 1.0/150
+variable vchunk equal vol/${nz}
+variable vchunk equal vol/150
+
+compute zbin mobile chunk/atom bin/1d z lower ${dz} units reduced nchunk every ids every
+compute zbin mobile chunk/atom bin/1d z lower 0.00666666666666667 units reduced nchunk every ids every
+compute sfull mobile stress/atom NULL
+compute svir mobile stress/atom NULL virial
+compute ke_atom mobile ke/atom
+compute pe_atom mobile pe/atom
+# c_voro[1] = Voronoi volume, c_voro[2] = number of faces.
+# With "neighbors yes", c_voro[1:3] are also available to dump local:
+# owner atom ID, neighbor atom ID, shared face area.
+compute voro all voronoi/atom neighbors yes
+
+# chunk-summed state variables for Hugoniot comparison
+variable mass_atom atom mass
+variable mvz_atom atom mass*vz
+variable pzz_full_atom atom -c_sfull[3]/v_vchunk
+variable pfull_atom atom -(c_sfull[1]+c_sfull[2]+c_sfull[3])/(3.0*v_vchunk)
+variable pzz_vir_atom atom -c_svir[3]/v_vchunk
+variable pvir_atom atom -(c_svir[1]+c_svir[2]+c_svir[3])/(3.0*v_vchunk)
+variable etot_atom atom "c_ke_atom + c_pe_atom"
+
+# global heat flux for later energy-balance diagnostics
+compute hflux mobile heat/flux ke_atom pe_atom svir
+
+fix ztemp_out mobile ave/chunk 1 1 5 zbin temp file z_temp_profile_shockz-anorthite-17GPa.dat ave one
+fix zrho_u_out mobile ave/chunk 1 1 5 zbin density/number density/mass vz file z_rho_u_profile_shockz-anorthite-17GPa.dat ave one
+fix zstate_out mobile ave/chunk 1 1 5 zbin density/mass v_mass_atom v_mvz_atom file z_state_profile_shockz-anorthite-17GPa.dat ave one norm none
+fix zpress_out mobile ave/chunk 1 1 5 zbin v_pfull_atom v_pzz_full_atom v_pvir_atom v_pzz_vir_atom file z_press_profile_shockz-anorthite-17GPa.dat ave one norm none
+fix zenergy_out mobile ave/chunk 1 1 5 zbin c_ke_atom c_pe_atom v_etot_atom file z_energy_profile_shockz-anorthite-17GPa.dat ave one norm sample
+fix zvoronoi_out mobile ave/chunk 1 1 5 zbin c_voro[1] c_voro[2] file z_voronoi_profile_shockz-anorthite-17GPa.dat ave one norm sample
+fix hflux_out mobile ave/time 1 1 5 c_hflux[1] c_hflux[2] c_hflux[3] c_hflux[4] c_hflux[5] c_hflux[6] file heat_flux_global_shockz-anorthite-17GPa.dat
+
+variable dump_every equal 100
+
+# Piston speed in +z (Angstrom/ps)
+variable vp equal 11.0
+fix move_pist piston move linear 0.0 0.0 ${vp} units box
+fix move_pist piston move linear 0.0 0.0 11 units box
+
+# Stop driving once the shock reaches the initial far edge.
+# Track the atoms that start in the right-edge slab.  Requiring both a
+# sustained positive vz and a net displacement avoids halting on thermal noise.
+variable edge_width equal 10.0
+variable edge_vtol equal 8.0
+variable edge_disp_tol equal 50.0
+variable edge_lo equal $(c_initial_zmax-v_edge_width)
+variable edge_lo equal 522.83330092406583844
+region edge_reg block INF INF INF INF ${edge_lo} INF units box
+region edge_reg block INF INF INF INF 522.833300924066 INF units box
+group edge region edge_reg
+26337 atoms in group edge
+group edge_mobile intersect edge mobile
+26337 atoms in group edge_mobile
+
+variable edge_zmass atom mass*z
+compute edge_mass_sum edge_mobile reduce sum v_mass_atom
+compute edge_mvz_sum edge_mobile reduce sum v_mvz_atom
+compute edge_zmass_sum edge_mobile reduce sum v_edge_zmass
+variable edge_vavg equal c_edge_mvz_sum/c_edge_mass_sum
+variable edge_zavg equal c_edge_zmass_sum/c_edge_mass_sum
+run 0 post no
+Per MPI rank memory allocation (min/avg/max) = 128 | 494.4 | 1262 Mbytes
+   Step       c_t_mobile       PotEng         TotEng         Press     
+         0   304.26792     -24343434      -24276357      -4479.6261    
+Loop time of 0.000953429 on 16 procs for 0 steps with 1677312 atoms
+
+variable edge_zavg0 equal $(v_edge_zavg)
+variable edge_zavg0 equal 527.03405760748898956
+variable edge_disp equal v_edge_zavg-v_edge_zavg0
+thermo_style custom step c_t_mobile pe etotal press v_edge_vavg v_edge_disp
+fix edge_arrival_avg all ave/time 10 10 100 v_edge_vavg v_edge_disp file edge_arrival_shockz-anorthite-17GPa.dat ave one
+variable edge_arrived equal "(f_edge_arrival_avg[1] > v_edge_vtol) && (f_edge_arrival_avg[2] > v_edge_disp_tol)"
+fix stop_at_edge all halt 100 v_edge_arrived > 0 error continue message yes
+dump d1 all custom ${dump_every} shockz-anorthite-17GPa.lammpstrj id type x y z vx vy vz c_voro[1] c_voro[2]
+dump d1 all custom 100 shockz-anorthite-17GPa.lammpstrj id type x y z vx vy vz c_voro[1] c_voro[2]
+dump_modify d1 sort id
+dump d_voro all local ${dump_every} voronoi_neighbors_shockz-anorthite-17GPa.dat index c_voro[1] c_voro[2] c_voro[3]
+dump d_voro all local 100 voronoi_neighbors_shockz-anorthite-17GPa.dat index c_voro[1] c_voro[2] c_voro[3]
+
+variable n_drive_max equal 100000
+run ${n_drive_max}
+run 100000
+Per MPI rank memory allocation (min/avg/max) = 130.1 | 498.2 | 1270 Mbytes
+   Step       c_t_mobile       PotEng         TotEng         Press       v_edge_vavg    v_edge_disp  
+         0   304.26792     -24343434      -24276357      -4479.6261     -0.52318828     0            
+       100   366.80779     -24329976      -24249194      -4157.9494     -0.51476456    -0.25412879   
+       200   438.50647     -24321384      -24225194       351.00749     -0.53893502    -0.53545214   
+       300   493.71145     -24309204      -24201151       2581.5633     -0.53610377    -0.82322205   
+       400   550.97281     -24297478      -24177119       5726.3647     -0.59572524    -1.1142251    
+       500   609.35862     -24286092      -24153186       8952.2377     -0.58791546    -1.3963573    
+       600   663.80925     -24274129      -24129522       11638.157     -0.51497454    -1.6789405    
+       700   716.21768     -24261921      -24106051       14539.905     -0.55273768    -1.9621701    
+       800   764.64446     -24248416      -24082140       17159.35      -0.57181394    -2.2471395    
+       900   813.26812     -24234807      -24058081       19763.679     -0.56803452    -2.5319078    
+      1000   861.92952     -24221044      -24033861       22466.747     -0.56505849    -2.8069212    
+      1100   908.25771     -24206907      -24009768       25048.589     -0.54236757    -3.0820849    
+      1200   955.74756     -24192798      -23985453       27647.253     -0.55294433    -3.3510558    
+      1300   1004.0386     -24178641      -23960919       30325.614     -0.54590385    -3.6253665    
+      1400   1053.6988     -24164378      -23935984       32846.161      1.3108573     -3.6734189    
+      1500   1121.671      -24153818      -23910816       33815.241      8.8581593     -0.73391259   
+      1600   1200.3013     -24144906      -23885008       34290.43       8.039543       3.4720633    
+      1700   1298.0991     -24139668      -23858752       34979.689      8.9301026      7.6540093    
+      1800   1412.865      -24137519      -23831940       35598.603      10.591853      12.517684    
+      1900   1541.1313     -24138254      -23805111       35837.225      11.97967       18.162168    
+      2000   1676.6732     -24140995      -23778724       35840.589      13.554096      24.526625    
+      2100   1821.1069     -24145669      -23752359       35487.42       15.814987      31.840086    
+      2200   1975.685      -24152375      -23725847       34704.293      17.445371      40.203707    
+      2300   2140.0186     -24161167      -23699323       33611.209      18.53194       49.205874    
+Fix halt condition for fix-id stop_at_edge met on step 2400 with value 1 (src/fix_halt.cpp:240)
+      2400   2309.154      -24170887      -23672697       32355.564      19.363828      58.692006    
+Loop time of 26015.4 on 16 procs for 2400 steps with 1677312 atoms
+
+Performance: 0.040 ns/day, 602.208 hours/ns, 0.092 timesteps/s, 154.737 katom-step/s
+25.5% CPU use with 16 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.017531   | 3970.4     | 13953      |8475.6 | 15.26
+Neigh   | 0.10735    | 896.4      | 3275.2     |4063.3 |  3.45
+Comm    | 2.7794     | 2420.4     | 9347.2     |7218.2 |  9.30
+Output  | 453.39     | 458.46     | 461.46     |  12.6 |  1.76
+Modify  | 6239.4     | 9407.6     | 11328      |2528.8 | 36.16
+Other   |            | 8862       |            |       | 34.07
+
+Nlocal:         104832 ave      386299 max           0 min
+Histogram: 10 0 0 2 0 0 0 0 2 2
+Nghost:          67751 ave      249376 max           0 min
+Histogram: 10 0 0 0 2 0 0 2 0 2
+Neighs:    5.26252e+07 ave  2.0555e+08 max           0 min
+Histogram: 10 0 0 2 0 0 0 2 0 2
+
+Total # of neighbors = 8.4200304e+08
+Ave neighs/atom = 501.99548
+Neighbor list builds = 339
+Dangerous builds = 0
