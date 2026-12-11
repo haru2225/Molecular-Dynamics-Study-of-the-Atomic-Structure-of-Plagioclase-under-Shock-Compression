@@ -1,0 +1,24 @@
+# Jobs run on the GPU (pair_style table/gpu, tables from gpu/make_gpu_inputs.py): lmp -sf gpu -pk gpu 1 neigh no -in <input>.gpu
+A_anorthite
+B_albite_npt
+B_anorthite_npt
+B_albite_10
+B_albite_20
+B_albite_30
+B_albite_40
+B_albite_50
+B_anorthite_10
+B_anorthite_20
+B_anorthite_30
+B_anorthite_40
+B_anorthite_50
+C_anorthite_35
+C_anorthite_50
+C_An60_10
+C_An60_20
+C_An60_30
+C_An60_35
+C_An60_40
+C_An60_50
+C_albite_35
+C_albite_50

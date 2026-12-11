@@ -1,0 +1,63 @@
+# name | job directory | dependencies | LAMMPS arguments   (run with run_uniax.sh; see README.md)
+A_albite | A/albite |  | -in in.A
+A_anorthite | A/anorthite |  | -in in.A
+A_An60 | A/An60 |  | -in in.A
+B_albite_npt | B/albite/npt |  | -in in.npt
+B_albite_10 | B/albite/10GPa | B_albite_npt | -in in.hug
+B_albite_20 | B/albite/20GPa | B_albite_npt | -in in.hug
+B_albite_30 | B/albite/30GPa | B_albite_npt | -in in.hug
+B_albite_40 | B/albite/40GPa | B_albite_npt | -in in.hug
+B_albite_50 | B/albite/50GPa | B_albite_npt | -in in.hug
+B_albite_60 | B/albite/60GPa | B_albite_npt | -in in.hug
+B_anorthite_npt | B/anorthite/npt |  | -in in.npt
+B_anorthite_10 | B/anorthite/10GPa | B_anorthite_npt | -in in.hug
+B_anorthite_20 | B/anorthite/20GPa | B_anorthite_npt | -in in.hug
+B_anorthite_30 | B/anorthite/30GPa | B_anorthite_npt | -in in.hug
+B_anorthite_40 | B/anorthite/40GPa | B_anorthite_npt | -in in.hug
+B_anorthite_50 | B/anorthite/50GPa | B_anorthite_npt | -in in.hug
+B_anorthite_60 | B/anorthite/60GPa | B_anorthite_npt | -in in.hug
+C_An60_20 | C/An60/20GPa |  | -in ../in.C -var PGPa 20
+C_An60_30 | C/An60/30GPa |  | -in ../in.C -var PGPa 30
+C_An60_40 | C/An60/40GPa |  | -in ../in.C -var PGPa 40
+C_An60_50 | C/An60/50GPa |  | -in ../in.C -var PGPa 50
+C_An60_60 | C/An60/60GPa |  | -in ../in.C -var PGPa 60
+C_An60_35 | C/An60/35GPa |  | -in ../in.C -var PGPa 35
+C_albite_ambient | C/albite/ambient |  | -in in.ambient
+C_anorthite_ambient | C/anorthite/ambient |  | -in in.ambient
+C_albite_35 | C/albite/35GPa | C_albite_ambient | -in in.C
+C_anorthite_35 | C/anorthite/35GPa | C_anorthite_ambient | -in in.C
+C_An60_10 | C/An60/10GPa |  | -in ../in.C -var PGPa 10
+C_albite_50 | C/albite/50GPa | C_albite_ambient | -in in.C
+C_anorthite_50 | C/anorthite/50GPa | C_anorthite_ambient | -in in.C
+C_albite_60 | C/albite/60GPa | C_albite_ambient | -in in.C
+C_anorthite_60 | C/anorthite/60GPa | C_anorthite_ambient | -in in.C
+C_An60_66 | C/An60/66GPa |  | -in ../in.C -var PGPa 66
+C_albite_66 | C/albite/66GPa | C_albite_ambient | -in in.C
+C_anorthite_66 | C/anorthite/66GPa | C_anorthite_ambient | -in in.C
+C_An60_80 | C/An60/80GPa |  | -in ../in.C -var PGPa 80
+C_albite_80 | C/albite/80GPa | C_albite_ambient | -in in.C
+C_anorthite_80 | C/anorthite/80GPa | C_anorthite_ambient | -in in.C
+C_An60_100 | C/An60/100GPa |  | -in ../in.C -var PGPa 100
+C_albite_100 | C/albite/100GPa | C_albite_ambient | -in in.C
+C_anorthite_100 | C/anorthite/100GPa | C_anorthite_ambient | -in in.C
+D_BMP_albite_10 | D/BMP/albite/10GPa |  | -in in.D
+D_BMP_albite_20 | D/BMP/albite/20GPa |  | -in in.D
+D_BMP_albite_30 | D/BMP/albite/30GPa |  | -in in.D
+D_BMP_albite_40 | D/BMP/albite/40GPa |  | -in in.D
+D_BMP_albite_50 | D/BMP/albite/50GPa |  | -in in.D
+D_BMP_albite_60 | D/BMP/albite/60GPa |  | -in in.D
+D_BMP_anorthite_10 | D/BMP/anorthite/10GPa |  | -in in.D
+D_BMP_anorthite_20 | D/BMP/anorthite/20GPa |  | -in in.D
+D_BMP_anorthite_30 | D/BMP/anorthite/30GPa |  | -in in.D
+D_BMP_anorthite_40 | D/BMP/anorthite/40GPa |  | -in in.D
+D_BMP_anorthite_50 | D/BMP/anorthite/50GPa |  | -in in.D
+D_BMP_anorthite_60 | D/BMP/anorthite/60GPa |  | -in in.D
+D_Du_albite_10 | D/Du/albite/10GPa |  | -in in.D
+D_Du_albite_20 | D/Du/albite/20GPa |  | -in in.D
+D_Du_albite_30 | D/Du/albite/30GPa |  | -in in.D
+D_Du_albite_40 | D/Du/albite/40GPa |  | -in in.D
+D_Du_anorthite_10 | D/Du/anorthite/10GPa |  | -in in.D
+D_Du_anorthite_20 | D/Du/anorthite/20GPa |  | -in in.D
+glass_albite | glass/albite |  | -in in.melt_quench
+glass_anorthite | glass/anorthite |  | -in in.melt_quench
+glass_An60 | glass/An60 |  | -in in.melt_quench -var datafile ../../structures/An60_hug_3x4x2.data -var potdir ../../potentials -var pot SHIK_wolf -var tag An60-glass-SHIKwolf-fast
