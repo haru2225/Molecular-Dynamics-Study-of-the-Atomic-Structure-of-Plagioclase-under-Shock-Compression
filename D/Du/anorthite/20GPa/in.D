@@ -1,8 +1,7 @@
 # Uniaxial-strain Hugoniostat: fix nphug with 'scalexz no scaleyz no' (the tilts xz and yz stay constant,
 # so the cell is compressed along z only). All outputs are written in the job directory.
-# Shock Hugoniostat input for anorthite using Du rigid-ion potential
-# Pressure target: 20 GPa = 200000 bar in LAMMPS metal units
-# atom types: 1=Ca, 2=Al, 3=Si, 4=O
+# 20 GPa: timestep 2.5 fs, 60000 steps (150 ps, as the other Du anorthite run); with 5 fs this run stopped early
+# (atoms out of range in PPPM).
 
 units           metal
 atom_style      charge
@@ -48,7 +47,7 @@ run             5000
 
 unfix           1
 reset_timestep 0
-timestep        0.005
+timestep        0.0025
 fix             myhug all nphug temp 300 300 0.2 z 200000 200000 2.0 drag 1.0 scalexz no scaleyz no
 
 variable        dele equal f_myhug[1]
@@ -79,6 +78,6 @@ fix             outO  gO  ave/time 100 10 1000 c_msdO[4] file msd-O-20GPa-Du-30k
 thermo          1000
 thermo_style    custom step temp pzz v_us v_up v_tau lz lx ly xy xz yz vol c_msdAll[4] v_Dall_2pt press pxx pyy pxy pxz pyz density pe
 
-dump            1 all xyz 10000 anorthite-shock-20GPa-Du-30k.xyz
-run             30000
+dump            1 all xyz 20000 anorthite-shock-20GPa-Du-30k.xyz
+run             60000
 print "UNIAX_DONE D_Du_anorthite_20"

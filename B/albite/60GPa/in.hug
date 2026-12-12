@@ -1,5 +1,6 @@
 # Uniaxial-strain Hugoniostat: fix nphug with 'scalexz no scaleyz no' (the tilts xz and yz stay constant,
 # so the cell is compressed along z only). All outputs are written in the job directory.
+# 60 GPa: timestep 2 fs instead of 5 fs (at 5 fs this state is unstable); same duration, output every 5 ps.
 units           metal
 atom_style      charge
 boundary        p p p
@@ -36,10 +37,10 @@ pair_coeff      4 4 1120.5  2.8927 26.132 16800   0.2 0.2  # O-O
 neighbor        2.0 bin
 neigh_modify    every 1 delay 0 check yes
 
-timestep        0.005
+timestep        0.002
 
 reset_timestep 0
-timestep        0.005
+timestep        0.002
 fix             myhug all nphug temp 300 300 0.2 z 600000 600000 2.0 drag 1.0 scalexz no scaleyz no
 
 variable        dele equal f_myhug[1]
@@ -62,18 +63,18 @@ compute         msdNa  gNa msd com yes
 
 variable        Dall_2pt equal c_msdAll[4]/6/(step*dt+1.0e-6)
 
-fix             outO  gO  ave/time 100 10 1000 c_msdO[4]  file msd-O-60GPa-SHIK-uniax.dat
-fix             outSi gSi ave/time 100 10 1000 c_msdSi[4] file msd-Si-60GPa-SHIK-uniax.dat
-fix             outAl gAl ave/time 100 10 1000 c_msdAl[4] file msd-Al-60GPa-SHIK-uniax.dat
-fix             outNa gNa ave/time 100 10 1000 c_msdNa[4] file msd-Na-60GPa-SHIK-uniax.dat
+fix             outO  gO  ave/time 250 10 2500 c_msdO[4]  file msd-O-60GPa-SHIK-uniax.dat
+fix             outSi gSi ave/time 250 10 2500 c_msdSi[4] file msd-Si-60GPa-SHIK-uniax.dat
+fix             outAl gAl ave/time 250 10 2500 c_msdAl[4] file msd-Al-60GPa-SHIK-uniax.dat
+fix             outNa gNa ave/time 250 10 2500 c_msdNa[4] file msd-Na-60GPa-SHIK-uniax.dat
 
-thermo          1000
+thermo          2500
 thermo_style    custom step temp pzz v_us v_up v_tau lz lx ly xy xz yz vol c_msdAll[4] v_Dall_2pt press pxx pyy pxy pxz pyz density pe
 thermo_modify   flush yes
 
-dump            1 all xyz 1000 albite-shock-60GPa-SHIK-uniax.xyz
-dump            2 all custom 1000 albite-shock-60GPa-SHIK-uniax.lammpstrj id type x y z ix iy iz
+dump            1 all xyz 2500 albite-shock-60GPa-SHIK-uniax.xyz
+dump            2 all custom 2500 albite-shock-60GPa-SHIK-uniax.lammpstrj id type x y z ix iy iz
 dump_modify     2 sort id
-run             25000
+run             62500
 write_data      albite-shock-60GPa-SHIK-uniax_final.data
 print           "UNIAX_DONE B_albite_60"

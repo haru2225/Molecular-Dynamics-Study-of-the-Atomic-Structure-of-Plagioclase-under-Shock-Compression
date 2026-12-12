@@ -2,6 +2,8 @@
 A_albite | A/albite |  | -in in.A
 A_anorthite | A/anorthite |  | -in in.A
 A_An60 | A/An60 |  | -in in.A
+A2x2_An60_rep | A2x2/An60 |  | -in in.rep
+A2x2_An60 | A2x2/An60 | A2x2_An60_rep | -in in.A
 B_albite_npt | B/albite/npt |  | -in in.npt
 B_albite_10 | B/albite/10GPa | B_albite_npt | -in in.hug
 B_albite_20 | B/albite/20GPa | B_albite_npt | -in in.hug
@@ -43,12 +45,14 @@ C_anorthite_100 | C/anorthite/100GPa | C_anorthite_ambient | -in in.C
 D_BMP_albite_10 | D/BMP/albite/10GPa |  | -in in.D
 D_BMP_albite_20 | D/BMP/albite/20GPa |  | -in in.D
 D_BMP_albite_30 | D/BMP/albite/30GPa |  | -in in.D
+D_BMP_albite_35 | D/BMP/albite/35GPa |  | -in in.D
 D_BMP_albite_40 | D/BMP/albite/40GPa |  | -in in.D
 D_BMP_albite_50 | D/BMP/albite/50GPa |  | -in in.D
 D_BMP_albite_60 | D/BMP/albite/60GPa |  | -in in.D
 D_BMP_anorthite_10 | D/BMP/anorthite/10GPa |  | -in in.D
 D_BMP_anorthite_20 | D/BMP/anorthite/20GPa |  | -in in.D
 D_BMP_anorthite_30 | D/BMP/anorthite/30GPa |  | -in in.D
+D_BMP_anorthite_35 | D/BMP/anorthite/35GPa |  | -in in.D
 D_BMP_anorthite_40 | D/BMP/anorthite/40GPa |  | -in in.D
 D_BMP_anorthite_50 | D/BMP/anorthite/50GPa |  | -in in.D
 D_BMP_anorthite_60 | D/BMP/anorthite/60GPa |  | -in in.D

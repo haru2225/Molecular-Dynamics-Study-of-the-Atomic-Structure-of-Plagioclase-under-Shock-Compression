@@ -18,9 +18,10 @@ together with lz, and a tilted cell is then compressed along its tilted edge, wh
 | Directory | Runs | Used for |
 |---|---|---|
 | `A/` | 35 GPa: albite and anorthite 5 ns, labradorite 1 ns (5 fs) | structure of the shock-induced glass and its time evolution |
-| `B/` | albite (125 ps) and anorthite (150 ps) at 10–60 GPa, from one NPT state per mineral (`B/<mineral>/npt`) | pressure dependence |
+| `A2x2/` | labradorite as in `A/An60`, on the cell doubled in x and y (2 × 2 × 1, 159,744 atoms; made by `in.rep`) | cell-size check |
+| `B/` | albite (125 ps) and anorthite (150 ps) at 10–60 GPa, from one NPT state per mineral (`B/<mineral>/npt`); 5 fs, 2 fs at 60 GPa | pressure dependence |
 | `C/` | 505 ps: albite and anorthite at 35–100 GPa, labradorite at 10–100 GPa (2 fs); 500 ps Hugoniostat, then 5 ps of per-element MSD | Hugoniot, diffusion |
-| `D/` | BMP (albite and anorthite, 10–60 GPa) and Du (albite 10–40 GPa, anorthite 10–20 GPa) | comparison of interatomic potentials |
+| `D/` | BMP (albite and anorthite, 10–60 GPa and 35 GPa; albite 120 ps, anorthite 40 ps) and Du (albite 10–40 GPa, anorthite 10–20 GPa; 150 ps, the 20-GPa anorthite run at 2.5 fs) | comparison of interatomic potentials |
 | `glass/` | melt-quenched glasses, held at 35 GPa and 1200 K | reference glasses |
 | `structures/` | initial structures (LAMMPS data files) | |
 | `potentials/` | SHIK parameter file for labradorite, Du tables (with their generator), notes on the BMP files | |
@@ -42,7 +43,8 @@ LMP=/path/to/lmp MPIRUN=mpirun ./run_uniax.sh 8 lane1
 ```
 
 The albite and anorthite 505-ps series start from `C/<mineral>/ambient/ambient.restart`, written by the job `C_<mineral>_ambient`.
-The run lengths are those of the paper; the 5-ns runs take about a day on 16 cores.
+The run lengths are those of the paper; the 5-ns runs take about a day on 16 cores. The BMP albite Hugoniot points of the
+paper are the thermo rows at 100 ps of these 120-ps runs.
 
 ### Initial structures
 
@@ -50,7 +52,7 @@ The run lengths are those of the paper; the 5-ns runs take about a day on 16 cor
 |---|---|---|---|
 | `structures/albite-data101` | albite | 34,320 | A, B, D, glass |
 | `structures/data-anorthite` | anorthite | 59,904 | A, B, D, glass |
-| `structures/An60_hug_3x4x2.data` | labradorite An60 | 39,936 | A, glass |
+| `structures/An60_hug_3x4x2.data` | labradorite An60 | 39,936 | A, A2x2 (replicated 2 × 2 × 1), glass |
 | `structures/An60_ambient_SHIK.data` | labradorite An60, equilibrated with SHIK at 300 K (cell relaxed at 0 GPa) | 39,936 | C |
 
 ## Requirements
@@ -71,13 +73,15 @@ The run lengths are those of the paper; the 5-ns runs take about a day on 16 cor
 
 ## GPU
 
-Part of the SHIK runs were done on a GPU (LAMMPS GPU package, mixed precision). `pair_style shik/wolf` has no GPU version,
-so the same potential (same coefficients and charges) was tabulated for `pair_style table/gpu`. The jobs run on the GPU
-are listed in `gpu/jobs_gpu.txt`; all other jobs ran on CPUs with `shik/wolf`.
+Most of the SHIK runs and three BMP runs were done on a GPU (LAMMPS GPU package, mixed precision). `pair_style shik/wolf` has
+no GPU version, so the same potential (same coefficients and charges) was tabulated for `pair_style table/gpu`. The BMP runs
+used the same `in.D` with `-sf gpu`. `gpu/jobs_gpu.txt` lists every job run on the GPU with the arguments used
+(`neigh yes` or `neigh no` only sets whether the neighbor list is built on the GPU or the CPU); all other jobs ran on CPUs.
 
 ```sh
 python gpu/make_gpu_inputs.py                    # tables in potentials/gpu/, in.*.gpu next to each SHIK input
 cd B/albite/30GPa && lmp -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+cd C/An60/35GPa && lmp -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 35 -var pot SHIK_table_An60
 ```
 
 Compared with `shik/wolf` on the CPU, the tabulated potential gives the same energy to about 2e-8 (relative) and per-atom forces

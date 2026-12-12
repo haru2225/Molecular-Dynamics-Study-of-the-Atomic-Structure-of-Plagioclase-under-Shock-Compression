@@ -1,5 +1,6 @@
 # Uniaxial-strain Hugoniostat: fix nphug with 'scalexz no scaleyz no' (the tilts xz and yz stay constant,
 # so the cell is compressed along z only). All outputs are written in the job directory.
+# Run for 30000 steps (120 ps); the Hugoniot point of the paper is the thermo row at 100 ps (step 25000).
 # Auto-generated Shock60 Hugoniostat input
 # Source template: Shock60/test-hug10.lj
 units           metal
@@ -84,5 +85,5 @@ thermo_style custom step temp pzz v_us v_up v_tau lz lx ly xy xz yz vol c_msdAll
 dump 1 all xyz 10000 albite-shock-50GPa-100k.xyz
 dump 2 all custom 2500 albite-shock-50GPa-100k.lammpstrj id type q x y z vx vy vz
 dump_modify 2 sort id
-run 100000
+run 30000
 print "UNIAX_DONE D_BMP_albite_50"
