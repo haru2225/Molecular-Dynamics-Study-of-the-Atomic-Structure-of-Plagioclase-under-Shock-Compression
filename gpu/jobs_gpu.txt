@@ -1,0 +1,47 @@
+# Jobs run on the GPU (LAMMPS GPU package, mixed precision), with the arguments used (run from the job directory).
+# SHIK: pair_style table/gpu with the tables of gpu/make_gpu_inputs.py (in.*.gpu inputs; labradorite: -var pot SHIK_table_An60).
+# BMP: the same in.D as on the CPU, with -sf gpu. 'neigh yes' or 'no' only sets where the neighbor list is built.
+# All other jobs of jobs.txt ran on CPUs.
+# name | LAMMPS arguments
+A_albite | -sf gpu -pk gpu 1 neigh yes -in in.A.gpu
+A_anorthite | -sf gpu -pk gpu 1 neigh yes -in in.A.gpu
+A2x2_An60 | -sf gpu -pk gpu 1 neigh yes -in in.A -var pot SHIK_table_An60
+B_albite_npt | -sf gpu -pk gpu 1 neigh no -in in.npt.gpu
+B_albite_10 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_albite_20 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_albite_30 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_albite_40 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_albite_50 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_albite_60 | -sf gpu -pk gpu 1 neigh yes -in in.hug.gpu
+B_anorthite_npt | -sf gpu -pk gpu 1 neigh no -in in.npt.gpu
+B_anorthite_10 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_anorthite_20 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_anorthite_30 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_anorthite_40 | -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+B_anorthite_50 | -sf gpu -pk gpu 1 neigh yes -in in.hug.gpu
+B_anorthite_60 | -sf gpu -pk gpu 1 neigh yes -in in.hug.gpu
+C_An60_20 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 20 -var pot SHIK_table_An60
+C_An60_30 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 30 -var pot SHIK_table_An60
+C_An60_40 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 40 -var pot SHIK_table_An60
+C_An60_50 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 50 -var pot SHIK_table_An60
+C_An60_60 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 60 -var pot SHIK_table_An60
+C_An60_35 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 35 -var pot SHIK_table_An60
+C_albite_35 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_anorthite_35 | -sf gpu -pk gpu 1 neigh no -in in.C.gpu
+C_An60_10 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 10 -var pot SHIK_table_An60
+C_albite_50 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_anorthite_50 | -sf gpu -pk gpu 1 neigh no -in in.C.gpu
+C_albite_60 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_anorthite_60 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_An60_66 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 66 -var pot SHIK_table_An60
+C_albite_66 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_anorthite_66 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_An60_80 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 80 -var pot SHIK_table_An60
+C_albite_80 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_anorthite_80 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_An60_100 | -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 100 -var pot SHIK_table_An60
+C_albite_100 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+C_anorthite_100 | -sf gpu -pk gpu 1 neigh yes -in in.C.gpu
+D_BMP_albite_30 | -sf gpu -pk gpu 1 neigh no -in in.D
+D_BMP_albite_40 | -sf gpu -pk gpu 1 neigh no -in in.D
+D_BMP_albite_50 | -sf gpu -pk gpu 1 neigh no -in in.D

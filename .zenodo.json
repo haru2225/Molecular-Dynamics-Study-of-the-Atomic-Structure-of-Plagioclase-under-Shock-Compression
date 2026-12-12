@@ -1,6 +1,6 @@
 {
   "title": "Molecular Dynamics Inputs for the Atomic Structure of Plagioclase under Shock Compression",
-  "description": "LAMMPS input files and starting structures for molecular-dynamics simulations of albite, anorthite, and labradorite under shock compression and melt-quench conditions.",
+  "description": "LAMMPS input files and initial structures for the molecular dynamics simulations of albite, anorthite and labradorite (An60) under shock compression (uniaxial-strain Hugoniostat, fix nphug with scalexz/scaleyz no), with the melt-quenched reference glasses.",
   "creators": [
     {
       "name": "Kono, Haruto"
@@ -11,6 +11,7 @@
     "LAMMPS",
     "plagioclase",
     "shock compression",
+    "Hugoniostat",
     "mineral physics"
   ],
   "license": "MIT",

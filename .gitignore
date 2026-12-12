@@ -1,10 +1,15 @@
-outputs/
-log.lammps
-*.restart
-*.dump
-*.xyz
-__pycache__/
-*.pyc
+# outputs of the runs
+log.*
+screen.*
 *.lammpstrj
-voronoi_neighbors_*.dat
-data-plagio-collapsed.shockNEMD_x2y2z12.data
+*.xyz
+*.restart
+*.gpu
+potentials/gpu/
+potentials/SHIK_table_An60.mod
+claim/
+done/
+logs/
+STOP*
+__pycache__/
+.DS_Store

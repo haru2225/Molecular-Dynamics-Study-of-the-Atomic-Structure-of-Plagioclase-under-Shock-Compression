@@ -1,0 +1,47 @@
+# Melt-quenched glass of labradorite An60 following the manuscript Methods (2 fs):
+# minimize -> 300 K/0 GPa NPT 10,000 steps -> 300->5000 K in 20,000 steps -> 5000 K 50,000 steps
+# -> 5000->300 K in 200,000 steps -> 300 K/0 GPa 10,000 steps -> 1200 K/35 GPa 10,000 steps.
+# usage: lmp -in in.meltquench_An60 -var pot SHIK
+variable        pot      index SHIK
+variable        datafile index structures/An60_hug_3x4x2.data
+variable        potdir   index potentials
+variable        seed     index 4928
+variable        tag      index An60-glass-${pot}
+
+units           metal
+atom_style      charge
+boundary        p p p
+read_data       ${datafile}
+include         ${potdir}/${pot}.mod
+timestep        0.002
+thermo          1000
+thermo_style    custom step temp press vol density lx ly lz
+thermo_modify   flush yes
+
+minimize        0.0 1.0e-8 10000 100000
+reset_timestep  0
+velocity        all create 300.0 ${seed} mom yes rot no dist gaussian
+fix             1 all npt temp 300.0 300.0 0.2 iso 0.0 0.0 2.0
+run             10000
+unfix           1
+fix             1 all npt temp 300.0 5000.0 0.2 iso 0.0 0.0 2.0
+run             20000
+unfix           1
+fix             1 all npt temp 5000.0 5000.0 0.2 iso 0.0 0.0 2.0
+run             50000
+unfix           1
+write_data      ${tag}_melt5000K.data
+fix             1 all npt temp 5000.0 300.0 0.2 iso 0.0 0.0 2.0
+run             5000       # very fast quench: 10 ps (470 K/ps)
+unfix           1
+fix             1 all npt temp 300.0 300.0 0.2 iso 0.0 0.0 2.0
+run             10000
+unfix           1
+write_data      ${tag}_300K_0GPa.data
+fix             1 all npt temp 1200.0 1200.0 0.2 iso 350000.0 350000.0 2.0
+dump            d all custom 1000 ${tag}_35GPa_1200K.lammpstrj id type x y z
+dump_modify     d sort id element Si O Al Na Ca
+run             10000
+unfix           1
+write_data      ${tag}_35GPa_1200K_final.data
+print           "MQ_DONE ${tag}"

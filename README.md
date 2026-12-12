@@ -1,33 +1,98 @@
-# Molecular dynamics inputs for plagioclase under shock compression
+# Molecular dynamics study of the atomic structure of plagioclase under shock compression
 
-LAMMPS input files and starting structures used to study albite, anorthite, and labradorite under shock compression and melt-quench conditions.
+LAMMPS input files and initial structures for the molecular dynamics simulations of albite, anorthite and labradorite (An60)
+in H. Kono, *Molecular dynamics study of the atomic structure of plagioclase under shock compression* (in preparation).
 
-## Included files
+All shock states are made with the Hugoniostat (`fix nphug`) as **uniaxial strain along z**:
 
-- `Hugoniostat_albite.in`, `Hugoniostat_anorthite.in`, and `Hugoniostat_labradorite.in`: Hugoniostat simulation inputs.
-- `melt_quench.in`: albite melt-quench input.
-- `albite-data101`, `data-anorthite`, and `data-labradorite`: starting LAMMPS data files.
+```
+fix myhug all nphug temp 300 300 0.2 z ${P} ${P} 2.0 drag 1.0 scalexz no scaleyz no
+```
+
+`scalexz no scaleyz no` keeps the tilt factors xz and yz constant. The x and y edges and the tilts do not change and only the
+z length shrinks, so the cell is compressed along z only, as in a planar shock. Without these keywords LAMMPS scales the tilts
+together with lz, and a tilted cell is then compressed along its tilted edge, which adds shear.
+
+## Contents
+
+| Directory | Runs | Used for |
+|---|---|---|
+| `A/` | 35 GPa: albite and anorthite 5 ns, labradorite 1 ns (5 fs) | structure of the shock-induced glass and its time evolution |
+| `A2x2/` | labradorite as in `A/An60`, on the cell doubled in x and y (2 × 2 × 1, 159,744 atoms; made by `in.rep`) | cell-size check |
+| `B/` | albite (125 ps) and anorthite (150 ps) at 10–60 GPa, from one NPT state per mineral (`B/<mineral>/npt`); 5 fs, 2 fs at 60 GPa | pressure dependence |
+| `C/` | 505 ps: albite and anorthite at 35–100 GPa, labradorite at 10–100 GPa (2 fs); 500 ps Hugoniostat, then 5 ps of per-element MSD | Hugoniot, diffusion |
+| `D/` | BMP (albite and anorthite, 10–60 GPa and 35 GPa; albite 120 ps, anorthite 40 ps) and Du (albite 10–40 GPa, anorthite 10–20 GPa; 150 ps, the 20-GPa anorthite run at 2.5 fs) | comparison of interatomic potentials |
+| `glass/` | melt-quenched glasses, held at 35 GPa and 1200 K | reference glasses |
+| `structures/` | initial structures (LAMMPS data files) | |
+| `potentials/` | SHIK parameter file for labradorite, Du tables (with their generator), notes on the BMP files | |
+| `src/` | source of `pair_style shik/wolf` | |
+| `gpu/` | tabulation of SHIK for the LAMMPS GPU package | |
+
+`jobs.txt` lists every job (name, job directory, dependencies, LAMMPS arguments). LAMMPS reads every file by a path relative to
+the job directory, so a job is run from its directory, e.g.
+
+```sh
+cd A/albite && mpirun -np 8 lmp -in in.A
+cd C/An60 && mkdir -p 35GPa && cd 35GPa && mpirun -np 8 lmp -in ../in.C -var PGPa 35
+```
+
+or all jobs with the queue script, which respects the dependencies (one or more lanes may run at once):
+
+```sh
+LMP=/path/to/lmp MPIRUN=mpirun ./run_uniax.sh 8 lane1
+```
+
+The albite and anorthite 505-ps series start from `C/<mineral>/ambient/ambient.restart`, written by the job `C_<mineral>_ambient`.
+The run lengths are those of the paper; the 5-ns runs take about a day on 16 cores. The BMP albite Hugoniot points of the
+paper are the thermo rows at 100 ps of these 120-ps runs.
+
+### Initial structures
+
+| File | Mineral | Atoms | Used by |
+|---|---|---|---|
+| `structures/albite-data101` | albite | 34,320 | A, B, D, glass |
+| `structures/data-anorthite` | anorthite | 59,904 | A, B, D, glass |
+| `structures/An60_hug_3x4x2.data` | labradorite An60 | 39,936 | A, A2x2 (replicated 2 × 2 × 1), glass |
+| `structures/An60_ambient_SHIK.data` | labradorite An60, equilibrated with SHIK at 300 K (cell relaxed at 0 GPa) | 39,936 | C |
 
 ## Requirements
 
-The inputs require a LAMMPS build with `nphug` and `nb3b/screened` support. They also require the BMP potential files below, which are not included in this repository:
+- LAMMPS (tested with the 11 Feb 2026 and 30 Mar 2026 versions; Thompson et al. 2022) with the packages SHOCK (`fix nphug`),
+  MANYBODY (`nb3b/screened`, BMP runs) and KSPACE (Du runs).
+- `pair_style shik/wolf`: copy `src/pair_SHIK_wolf.cpp` and `src/pair_SHIK_wolf.h` into `lammps/src/` and rebuild LAMMPS.
 
-- `potential/Table_PMMCS-Si-O.dat`
-- `potential/Table_PMMCS-O-O.dat`
-- `potential/Table_PMMCS-Na-O.dat`
-- `potential/Table_PMMCS-Ca-O.dat` (for anorthite and labradorite)
-- `potential/Table_PMMCS-Al-O.dat`
-- `potential/BMP.nb3b.shrm`
+## Interatomic potentials
 
-Obtain the potential files under their applicable terms, place them in `potential/`, then create an output directory and run an input, for example:
+- **SHIK** (Sundararaman et al. 2019, J. Chem. Phys. 150, 154505; https://doi.org/10.1063/1.5079663) with Wolf summation
+  (`pair_style shik/wolf 8.0 10.0`). The parameters and charges are written in the albite and anorthite inputs and in
+  `potentials/SHIK_wolf.mod` (labradorite; charges in the data files).
+- **BMP** (Bertani, Menziani & Pedone 2021, Phys. Rev. Materials 5, 045602; https://doi.org/10.1103/PhysRevMaterials.5.045602).
+  The potential files are distributed by its authors and are not included; see `potentials/BMP/README.md`.
+- **Du** (Deng & Du 2019, J. Am. Ceram. Soc. 102, 2482; https://doi.org/10.1111/jace.16082): short-range tables
+  `potentials/Du/du_short.table`, generated by `potentials/Du/make_du_tables.py`; Coulomb by `coul/long` with PPPM.
+
+## GPU
+
+Most of the SHIK runs and three BMP runs were done on a GPU (LAMMPS GPU package, mixed precision). `pair_style shik/wolf` has
+no GPU version, so the same potential (same coefficients and charges) was tabulated for `pair_style table/gpu`. The BMP runs
+used the same `in.D` with `-sf gpu`. `gpu/jobs_gpu.txt` lists every job run on the GPU with the arguments used
+(`neigh yes` or `neigh no` only sets whether the neighbor list is built on the GPU or the CPU); all other jobs ran on CPUs.
 
 ```sh
-mkdir -p outputs
-lmp -in Hugoniostat_albite.in
+python gpu/make_gpu_inputs.py                    # tables in potentials/gpu/, in.*.gpu next to each SHIK input
+cd B/albite/30GPa && lmp -sf gpu -pk gpu 1 neigh no -in in.hug.gpu
+cd C/An60/35GPa && lmp -sf gpu -pk gpu 1 neigh yes -in ../in.C -var PGPa 35 -var pot SHIK_table_An60
 ```
 
-The scripts retain their original run lengths and may require substantial compute resources. Output files are written below `outputs/` and are excluded from version control.
+Compared with `shik/wolf` on the CPU, the tabulated potential gives the same energy to about 2e-8 (relative) and per-atom forces
+within about 1e-4 eV/Å (rms), checked for structures at 0, 35 and 100 GPa.
 
-## Citation
+## Earlier versions
 
-If you use this repository, cite the Zenodo DOI associated with the release you used.
+Releases v1.0.0–v1.0.3 (June 2026; Zenodo, https://doi.org/10.5281/zenodo.20813194) contain earlier inputs of this project
+(non-equilibrium piston runs and the first Hugoniostat inputs). They are kept as tags and releases.
+
+## License
+
+MIT (see `LICENSE`), except `src/pair_SHIK_wolf.cpp` and `src/pair_SHIK_wolf.h`, which are distributed with LAMMPS under the
+GNU General Public License (see their headers).
